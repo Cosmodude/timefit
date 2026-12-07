@@ -4,8 +4,6 @@ Timefit reads a draft of historical fiction and underlines the words that could 
 
 A novelist writing a palace scene set in 1441 reaches for 고춧가루, and nobody catches it until the book is printed. Timefit catches it in the draft.
 
-<video src="https://github.com/Cosmodude/timefit/releases/download/v0.1.0/timefit-demo.mp4" poster="marketing/poster.png" controls width="100%"></video>
-
 [![Watch the demo](marketing/poster.png)](https://github.com/Cosmodude/timefit/releases/download/v0.1.0/timefit-demo.mp4)
 
 **[▶ Watch the 57-second demo](https://github.com/Cosmodude/timefit/releases/download/v0.1.0/timefit-demo.mp4)** — every verdict, number and citation in it is real output, on real passages from 이광수, Shakespeare and Austen.

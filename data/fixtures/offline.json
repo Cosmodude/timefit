@@ -1,0 +1,189 @@
+{
+  "_comment": "Offline fixture for running the pipeline with no credentials and no network. Hand-written to match what the model should return for the pilot scene, so the routing, cache and judging can be tested — and so 12월 11일 has a fallback that cannot fail on stage. Not a substitute for a real run.",
+  "spans": {
+    "1702-jeju-gwana.txt": [
+      {
+        "text": "이형상",
+        "category": "사람",
+        "why": "실존 인물 이름.",
+        "is_name": true
+      },
+      {
+        "text": "두루마기",
+        "category": "옷",
+        "why": "겉옷으로 입는 시기가 시대에 따라 다르다.",
+        "is_name": false
+      },
+      {
+        "text": "동헌",
+        "category": "가구",
+        "why": "관아 건물 이름. 제도와 함께 존재 시기가 정해진다.",
+        "is_name": false
+      },
+      {
+        "text": "붓",
+        "category": "가구",
+        "why": "필기 도구.",
+        "is_name": false
+      },
+      {
+        "text": "벼루",
+        "category": "가구",
+        "why": "필기 도구.",
+        "is_name": false
+      },
+      {
+        "text": "장계",
+        "category": "일",
+        "why": "지방관이 올리는 보고 문서. 제도다.",
+        "is_name": false
+      },
+      {
+        "text": "아전",
+        "category": "사람",
+        "why": "관아 하급 관리. 제도다.",
+        "is_name": false
+      },
+      {
+        "text": "포구",
+        "category": "가구",
+        "why": "항구 시설.",
+        "is_name": false
+      },
+      {
+        "text": "회중시계",
+        "category": "물건",
+        "why": "서양 시계. 전래 시기가 분명하다.",
+        "is_name": false
+      },
+      {
+        "text": "차",
+        "category": "음식",
+        "why": "음료. 전래 시기가 있다.",
+        "is_name": false
+      },
+      {
+        "text": "커피",
+        "category": "음식",
+        "why": "서양 음료. 전래 시기가 분명하다.",
+        "is_name": false
+      },
+      {
+        "text": "군졸",
+        "category": "사람",
+        "why": "병종. 제도다.",
+        "is_name": false
+      },
+      {
+        "text": "갑옷",
+        "category": "무기",
+        "why": "방어구.",
+        "is_name": false
+      },
+      {
+        "text": "담배",
+        "category": "음식",
+        "why": "전래 작물.",
+        "is_name": false
+      },
+      {
+        "text": "고추",
+        "category": "음식",
+        "why": "전래 작물.",
+        "is_name": false
+      },
+      {
+        "text": "감자",
+        "category": "음식",
+        "why": "전래 작물.",
+        "is_name": false
+      },
+      {
+        "text": "성냥",
+        "category": "물건",
+        "why": "발화 도구. 전래 시기가 분명하다.",
+        "is_name": false
+      },
+      {
+        "text": "등잔",
+        "category": "가구",
+        "why": "조명 기구.",
+        "is_name": false
+      },
+      {
+        "text": "사진",
+        "category": "물건",
+        "why": "사진술. 전래 시기가 분명하다.",
+        "is_name": false
+      },
+      {
+        "text": "김만덕",
+        "category": "사람",
+        "why": "실존 인물 이름.",
+        "is_name": true
+      },
+      {
+        "text": "정약용",
+        "category": "사람",
+        "why": "실존 인물 이름.",
+        "is_name": true
+      }
+    ]
+  },
+  "terms": {
+    "동헌": {
+      "term": "동헌",
+      "category": "가구",
+      "available_from": 0,
+      "usage_from": null,
+      "usage_note": null,
+      "note": "조선 지방 관아의 수령 집무 건물이다. 1702년 제주 관아에 있는 것이 자연스럽다.",
+      "confidence": "high"
+    },
+    "장계": {
+      "term": "장계",
+      "category": "일",
+      "available_from": 0,
+      "usage_from": null,
+      "usage_note": null,
+      "note": "지방관이 중앙에 올리는 보고 문서. 조선 전 시기에 쓰였다.",
+      "confidence": "high"
+    },
+    "아전": {
+      "term": "아전",
+      "category": "사람",
+      "available_from": 0,
+      "usage_from": null,
+      "usage_note": null,
+      "note": "지방 관아의 하급 관리. 조선 전 시기에 있었다.",
+      "confidence": "high"
+    },
+    "포구": {
+      "term": "포구",
+      "category": "가구",
+      "available_from": 0,
+      "usage_from": null,
+      "usage_note": null,
+      "note": "배가 드나드는 곳. 시대 제약이 없다.",
+      "confidence": "high"
+    },
+    "군졸": {
+      "term": "군졸",
+      "category": "사람",
+      "available_from": 0,
+      "usage_from": null,
+      "usage_note": null,
+      "note": "하급 병사. 조선 전 시기에 있었다.",
+      "confidence": "high"
+    },
+    "차": {
+      "term": "차",
+      "category": "음식",
+      "available_from": 828,
+      "usage_from": null,
+      "usage_note": null,
+      "note": "828년(신라 흥덕왕 3) 당에서 차 종자를 들여온 기록이 있다. 조선 시대에도 쓰였다.",
+      "confidence": "medium"
+    }
+  }
+}

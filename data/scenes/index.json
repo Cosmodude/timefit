@@ -1,0 +1,145 @@
+{
+  "_comment": "Scene manifest. Each scene carries its own 해/곳/지역 so you never have to remember the flags. 'samples' are the two basic regression samples.",
+  "samples": [
+    "1702-jeju-gwana",
+    "1911-yeniseisk"
+  ],
+  "scenes": {
+    "1702-jeju-gwana": {
+      "file": "data/scenes/1702-jeju-gwana.txt",
+      "year": 1702,
+      "place": "제주",
+      "region": "조선",
+      "origin": "Claude 작성",
+      "note": "기본 샘플 1. 시대착오 7개를 일부러 심었다. 통과해야 하는 대조군도 함께 들어 있다."
+    },
+    "1911-yeniseisk": {
+      "file": "data/scenes/1911-yeniseisk.txt",
+      "year": 1911,
+      "place": "예니세이스크",
+      "region": "러시아",
+      "origin": "Vlad 작성",
+      "note": "기본 샘플 2. 심어 둔 오류가 없는 실제 원고에 가깝다. 사전 적용 범위를 재는 데 쓴다."
+    },
+    "1908-tunguska": {
+      "file": "data/scenes/1908-tunguska.txt",
+      "year": 1908,
+      "place": "퉁구스카",
+      "region": "러시아",
+      "origin": "Claude 작성",
+      "note": "보조 샘플. 나일론·볼펜·페니실린·라디오를 일부러 심었다. 1702년 장면에서 걸리던 성냥·사진·커피·기차가 여기서는 통과해야 한다 — 지역·연대 분리가 작동하는지 보는 용도."
+    },
+    "1776-philadelphia": {
+      "file": "data/scenes/1776-philadelphia.txt",
+      "year": 1776,
+      "place": "필라델피아",
+      "region": "미국",
+      "origin": "Claude 작성",
+      "note": "보조 샘플. 성냥·사진·성조기·리볼버·통조림을 일부러 심었다. 성조기는 1777년 6월 제정이라 열한 달 차이로 틀린다. 정답지는 data/scenes/planted-errors.md."
+    },
+    "1916-somme": {
+      "file": "data/scenes/1916-somme.txt",
+      "year": 1916,
+      "place": "솜",
+      "region": "유럽",
+      "origin": "Claude 작성",
+      "note": "보조 샘플. 페니실린·볼펜·나일론을 일부러 심었고 무전기는 '모름'이 정답이다. 탱크와 손목시계는 통과해야 하는 대조군이다."
+    },
+    "1911-yeniseisk-mutated": {
+      "file": "data/scenes/1911-yeniseisk-mutated.txt",
+      "year": 1911,
+      "place": "예니세이스크",
+      "region": "러시아",
+      "origin": "Vlad 작성 + 변형",
+      "note": "변형 시험. 실제 원고에 나일론·지퍼·볼펜·스테인리스·비닐을 바꿔 넣었다. 셋은 사전에 있고 둘은 없다. 원본의 장소 오류 둘도 그대로다."
+    },
+    "1441-gyeongbokgung": {
+      "file": "data/scenes/1441-gyeongbokgung.txt",
+      "year": 1441,
+      "place": "경복궁",
+      "region": "조선",
+      "origin": "이광수 『단종애사』 (1928~29) · 위키문헌 · 저작권 만료",
+      "note": "실제 출판된 역사소설. 이광수 『단종애사』 제1편 도입부. 심은 오류가 없고 작가의 실제 오류(내불당)가 하나 있다."
+    },
+    "1441-gyeongbokgung-mutated": {
+      "file": "data/scenes/1441-gyeongbokgung-mutated.txt",
+      "year": 1441,
+      "place": "경복궁",
+      "region": "조선",
+      "origin": "이광수 『단종애사』 (1928~29) · 위키문헌 · 저작권 만료 + 변형",
+      "note": "같은 도입부에 조총·안경·담배·고추·자명종을 바꿔 넣었다. 다섯 개 모두 사전에 있다."
+    },
+    "-44-rome-caesar": {
+      "file": "data/scenes/-44-rome-caesar.txt",
+      "year": -44,
+      "place": "로마",
+      "region": "유럽",
+      "origin": "Shakespeare, Julius Caesar 2.1 (MIT Shakespeare)",
+      "note": "실제 출판물. 작가의 오류 1개(타종시계). 영어."
+    },
+    "-44-rome-caesar-fixed": {
+      "file": "data/scenes/-44-rome-caesar-fixed.txt",
+      "year": -44,
+      "place": "로마",
+      "region": "유럽",
+      "origin": "위와 같은 대문, 오류를 고침",
+      "note": "오류를 고친 뒤 조용한지 본다. 영어."
+    },
+    "1202-angiers-kingjohn": {
+      "file": "data/scenes/1202-angiers-kingjohn.txt",
+      "year": 1202,
+      "place": "앙제",
+      "region": "유럽",
+      "origin": "Shakespeare, King John 2.1 (MIT Shakespeare)",
+      "note": "실제 출판물. 작가의 오류 1개(대포). 영어."
+    },
+    "1202-angiers-kingjohn-fixed": {
+      "file": "data/scenes/1202-angiers-kingjohn-fixed.txt",
+      "year": 1202,
+      "place": "앙제",
+      "region": "유럽",
+      "origin": "위와 같은 대문, 오류를 고침",
+      "note": "대포를 만고넬로 바꾼 판. 영어."
+    },
+    "1812-hertfordshire-austen": {
+      "file": "data/scenes/1812-hertfordshire-austen.txt",
+      "year": 1812,
+      "place": "하트퍼드셔",
+      "region": "유럽",
+      "origin": "Austen, Pride and Prejudice ch.1 (Wikisource)",
+      "note": "실제 출판물, 당대 배경이라 오류가 없다. 영어."
+    },
+    "1812-hertfordshire-austen-broken": {
+      "file": "data/scenes/1812-hertfordshire-austen-broken.txt",
+      "year": 1812,
+      "place": "하트퍼드셔",
+      "region": "유럽",
+      "origin": "위 1장에 오류 5개를 심음",
+      "note": "깨끗한 글을 망가뜨린 판. 영어."
+    },
+    "1850-hanyang-unhyeon": {
+      "file": "data/scenes/1850-hanyang-unhyeon.txt",
+      "year": 1850,
+      "place": "한양",
+      "region": "조선",
+      "origin": "김동인 『운현궁의 봄』 제1장 (위키문헌)",
+      "note": "실제 출판물, 오류를 찾지 못했다."
+    },
+    "1850-hanyang-unhyeon-broken": {
+      "file": "data/scenes/1850-hanyang-unhyeon-broken.txt",
+      "year": 1850,
+      "place": "한양",
+      "region": "조선",
+      "origin": "위 대문에 오류 5개를 심음",
+      "note": "깨끗한 글을 망가뜨린 판."
+    },
+    "1441-gyeongbokgung-fixed": {
+      "file": "data/scenes/1441-gyeongbokgung-fixed.txt",
+      "year": 1441,
+      "place": "경복궁",
+      "region": "조선",
+      "origin": "이광수 『단종애사』, 작가의 오류를 고침",
+      "note": "내불당을 흥천사로 바꾼 판."
+    }
+  }
+}

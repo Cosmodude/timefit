@@ -1,0 +1,72 @@
+{
+  "name": "timefit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wikidata": "node scripts/fetch-wikidata.mjs",
+    "lexicon": "node scripts/build-lexicon.mjs",
+    "check": "node --disable-warning=ExperimentalWarning scripts/check-scene.mjs",
+    "test": "node --disable-warning=ExperimentalWarning scripts/test-compounds.mjs && node --disable-warning=ExperimentalWarning scripts/test-gaps.mjs && node --disable-warning=ExperimentalWarning scripts/test-context.mjs && node --disable-warning=ExperimentalWarning scripts/test-names.mjs && node --disable-warning=ExperimentalWarning scripts/test-budget.mjs && node --disable-warning=ExperimentalWarning scripts/test-scenes.mjs",
+    "test:compounds": "node --disable-warning=ExperimentalWarning scripts/test-compounds.mjs",
+    "test:context": "node --disable-warning=ExperimentalWarning scripts/test-context.mjs",
+    "test:names": "node --disable-warning=ExperimentalWarning scripts/test-names.mjs",
+    "api": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "ui": "vite",
+    "dev": "node --disable-warning=ExperimentalWarning server/index.mjs & vite",
+    "build": "vite build",
+    "icon": "node scripts/make-icon.mjs",
+    "app": "npm run build && electron .",
+    "app:build": "npm run build && npm run icon && electron-builder --mac",
+    "model:run": "node --disable-warning=ExperimentalWarning scripts/model-run.mjs",
+    "test:providers": "node --disable-warning=ExperimentalWarning scripts/test-providers.mjs",
+    "test:budget": "node --disable-warning=ExperimentalWarning scripts/test-budget.mjs",
+    "bench": "node --disable-warning=ExperimentalWarning scripts/bench.mjs",
+    "reel": "electron marketing/record-reel.cjs",
+    "test:gaps": "node --disable-warning=ExperimentalWarning scripts/test-gaps.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
+    "@fastify/static": "^10.1.10",
+    "codemirror": "^6.0.2",
+    "fastify": "^5.12.8",
+    "openai": "^7.57.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.2.1",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.3.6"
+  },
+  "description": "역사 소설의 시대착오를 짚어 주는 작가용 도구",
+  "main": "electron/main.mjs",
+  "build": {
+    "appId": "kr.ac.snu.timefit",
+    "productName": "Timefit",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "lib/**/*",
+      "dist/**/*",
+      "data/**/*",
+      "!data/cache.sqlite",
+      "package.json"
+    ],
+    "mac": {
+      "target": "dir",
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "identity": null
+    }
+  }
+}

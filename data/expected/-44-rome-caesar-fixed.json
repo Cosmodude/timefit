@@ -1,0 +1,18 @@
+{
+  "_comment": "위와 같은 대문에서 시계만 걷어낸 판. 'Clock strikes' -> 'A cock crows', 'count the clock' -> 'the cock hath crow'd', 'The clock hath stricken three' -> 'The third watch is gone'. 로마는 밤을 야경(watch)과 닭 울음으로 쪼갰다. 고친 뒤에는 표시가 하나도 없어야 한다. cock 과 watch 를 새로 잡으면 그것이 거짓 양성이다.",
+  "must_flag": {},
+  "must_be_silent": [
+    "Cicero",
+    "Caesar",
+    "Mark Antony",
+    "Capitol",
+    "spirit",
+    "sword",
+    "gods",
+    "hounds",
+    "augurers",
+    "servants",
+    "cock",
+    "watch"
+  ]
+}

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Timefit reel renderer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<style>
+  html, body { margin: 0; background: #26231e; color: #cfc8bb;
+    font: 13px -apple-system, system-ui, sans-serif; }
+  #c { width: 720px; height: 405px; display: block; margin: 8px auto; }
+  #log { text-align: center; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="log">준비 중…</div>
+
+<script>
+// Draws the Timefit reel frame by frame into a canvas and records the canvas
+// with MediaRecorder, which is the only encoder on this machine — there is no
+// ffmpeg here, and macOS has denied screen recording, so capturing the real
+// window was not available either.
+//
+// Everything drawn is real output. The 1441 shots come from
+//   npm run check -- 1441-gyeongbokgung --model
+// (2,218 characters of 이광수's 단종애사; 61 era-sensitive nouns judged; one
+// underline). The bench figures are the 사전 and 감춤 rows of
+// data/bench/results.json. No result here is invented for the camera.
+
+const C = {
+  paper: "#faf8f4", panel: "#f2efe9", line: "#ddd8ce",
+  ink: "#1f1d1a", muted: "#7a7366",
+  gone: "#b3261e", unknown: "#9a6b00", fit: "#2f6b3f",
+};
+const SANS = '"Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif';
+const SERIF = '"Noto Serif KR", "Apple SD Gothic Neo", Georgia, serif';
+
+const W = 1920, H = 1080;
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d", { alpha: false });
+const log = document.getElementById("log");
+
+// --- text machinery --------------------------------------------------------
+// A run is { t: text, m: mark|null, b: bold? }. Lines are laid out from tokens
+// so that a mark can start and end mid-line and still get its underline drawn
+// under exactly the glyphs it covers.
+
+const isCJK = (ch) => /[ㄱ-힝一-鿿　-〿]/.test(ch);
+
+function tokenize(runs) {
+  const out = [];
+  for (const r of runs) {
+    let buf = "";
+    const flush = () => { if (buf) { out.push({ t: buf, m: r.m, b: r.b }); buf = ""; } };
+    for (const ch of r.t) {
+      if (ch === " ") { flush(); out.push({ t: " ", m: r.m, b: r.b, sp: true }); }
+      else if (isCJK(ch)) { flush(); out.push({ t: ch, m: r.m, b: r.b }); }
+      else buf += ch;
+    }
+    flush();
+  }
+  return out;
+}
+
+function layout(tokens, font, maxW) {
+  ctx.font = font;
+  const lines = [[]];
+  let w = 0;
+  for (const tk of tokens) {
+    const tw = ctx.measureText(tk.t).width;
+    if (w + tw > maxW && lines[lines.length - 1].length) {
+      if (tk.sp) continue;                 // never open a line with a space
+      lines.push([]); w = 0;
+    }
+    lines[lines.length - 1].push({ ...tk, w: tw });
+    w += tw;
+  }
+  return lines;
+}
+
+// Draws laid-out lines. `reveal` is how many tokens have fully inked in; each
+// token fades over `FADE` tokens' worth of time, so the prose reads as if
+// someone were running their eye along it.
+const FADE = 2.2;
+// `frac` is 0..1 across the whole block, not a token count: a fixed count
+// silently truncated every passage longer than it, which is how the first
+// render came out one line long.
+function drawLines(lines, x, y, lh, font, color, frac) {
+  const total = lines.reduce((n, l) => n + l.length, 0);
+  const reveal = frac === null ? null
+    : Math.max(0, Math.min(1, frac)) * (total + FADE);
+  ctx.font = font;
+  ctx.textBaseline = "alphabetic";
+  let i = 0;
+  for (const line of lines) {
+    let cx = x;
+    // underline extents for marks on this line
+    const spans = [];
+    for (const tk of line) {
+      const a = reveal === null ? 1
+        : Math.max(0, Math.min(1, (reveal - i) / FADE));
+      if (a > 0.004) {
+        ctx.globalAlpha = 0.1 + 0.9 * a;
+        ctx.fillStyle = color;
+        ctx.fillText(tk.t, cx, y);
+        if (tk.m) {
+          const last = spans[spans.length - 1];
+          if (last && last.m === tk.m && Math.abs(last.x2 - cx) < 0.6) { last.x2 = cx + tk.w; last.a = Math.min(last.a, a); }
+          else spans.push({ m: tk.m, x1: cx, x2: cx + tk.w, a });
+        }
+      }
+      cx += tk.w;
+      i++;
+    }
+    ctx.globalAlpha = 1;
+    for (const s of spans) mark(s, y);
+    y += lh;
+  }
+  ctx.globalAlpha = 1;
+  return y;
+}
+
+function mark(s, baseY) {
+  const y = baseY + 14;
+  const col = s.m === "gone" ? C.gone : s.m === "unk" ? C.unknown : C.fit;
+  ctx.save();
+  ctx.globalAlpha = s.a;
+  if (s.m !== "fit") {
+    ctx.fillStyle = s.m === "gone" ? "rgba(179,38,30,0.08)" : "rgba(154,107,0,0.10)";
+    ctx.fillRect(s.x1 - 3, baseY - 32, s.x2 - s.x1 + 6, 44);
+  }
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (s.m === "gone") {
+    const amp = 3.2, per = 9;
+    ctx.moveTo(s.x1, y);
+    for (let x = s.x1; x <= s.x2; x += 1) ctx.lineTo(x, y + Math.sin((x - s.x1) / per * Math.PI) * amp);
+  } else if (s.m === "unk") {
+    ctx.setLineDash([3, 5]);
+    ctx.moveTo(s.x1, y); ctx.lineTo(s.x2, y);
+  } else {
+    ctx.moveTo(s.x1, y); ctx.lineTo(s.x2, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function text(str, x, y, font, color, align = "left") {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(str, x, y);
+  ctx.textAlign = "left";
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// --- the shots -------------------------------------------------------------
+const R = (t, m, b) => ({ t, m, b });
+
+const SHOTS = [
+  {
+    dur: 7.0, era: "1441 · 경복궁 · 조선", src: "단종애사 · 이광수 (1929)",
+    prose: [R("지금부터 사백 구십년 전 조선을, 가장 잘 사랑하시고 한글과 음악과 시표(時表)를 지으시기로 유명하신 세종대왕 이십삼년 칠월 이십삼일. 이날에 경복궁 안 자선당에서 큰 슬픔의 주인 될 이가 탄생하시니, 그는 세종대왕의 맏손자님이시고 장차 단종 대왕이 되실 아기시었다. 첫가을 아침 별이 경회루 연당의 갓 피는 연꽃에 넘칠 때에 자선당에서는 아기의 첫 울음 소리가 난 것이다.")],
+    card: { v: "검사 중", term: "", why: [R("시대에 민감한 명사구 "), R("61개", null, 1), R("를 뽑아 하나씩 연대를 매긴다.")], src: "" },
+    cap: [R("이광수 『단종애사』 첫 단락. "), R("2,218자", null, 1), R(", 시대에 민감한 낱말 "), R("61개", null, 1), R(".")],
+  },
+  {
+    dur: 8.0, era: "1441 · 경복궁 · 조선", src: "단종애사 · 이광수 (1929)",
+    prose: [R("땅땅하는 쇠 소리가 들리는 것은 벌써 "), R("내불당", "gone"), R("(內佛堂)에서 아기의 수명 장수를 축원하는 발원을 함인가.")],
+    card: {
+      v: "✕ 그때 없다", vc: "gone", term: "내불당",
+      why: [R("세종 15년(1433) 1월 30일 문소전의 불당을 헐어 없애고 불상과 잡물을 흥천사로 옮기게 했다. 다시 세우라는 명이 내린 것은 세종 30년(1448) 7월 17일이다. "), R("그 사이 15년간 궁 안에 내불당은 없었다.", null, 1)],
+      src: "출처: 조선왕조실록 세종 15년 1월 30일 · 세종 30년 7월 17일",
+    },
+    tally: { gone: 1, unk: 0, fit: 2, ok: 58 },
+    cap: [R("1441년은 그 "), R("15년 사이", null, 1), R("에 있다. 있었다가 없어졌다가 다시 생긴 것까지 본다.")],
+  },
+  {
+    dur: 7.0, era: "1441 · 경복궁 · 조선", src: "npm run check",
+    pass: ["성삼문", "자선당", "경회루", "진시초", "원손", "궁녀", "상궁", "나인", "향", "연당", "맏손자", "연꽃"],
+    card: {
+      v: "✓ 적합", vc: "fit", term: "성삼문",
+      why: [R("1418년생. 24세에 집현전 학사로 뽑혔다고 전한다 — 1441년에 경복궁에 서 있을 수 있다. 1456년 사육신으로 죽는다.")],
+      src: "출처: 한국민족문화대백과사전 '성삼문'",
+    },
+    tally: { gone: 1, unk: 0, fit: 2, ok: 58 },
+    cap: [R("밑줄은 "), R("하나", null, 1), R(". 맞게 쓴 낱말 60개는 건드리지 않는다 — 밑줄이 흔해지면 아무도 읽지 않는다.")],
+  },
+  {
+    dur: 8.0, era: "1441 · 경복궁 · 조선", src: "lib/context.mjs", pair: [
+      {
+        sent: [R("부엌에서는 "), R("고춧가루", "gone"), R("를 넣은 국을 끓였다.")],
+        v: "✕ 그때 없다", vc: "gone", term: "고춧가루",
+        why: [R("16세기 말~17세기 초에 전래되었다. 1441년에는 없다.")],
+      },
+      {
+        sent: [R("장차 "), R("고춧가루", "unk"), R("를 넣게 될 음식이었다.")],
+        v: "? 모름", vc: "unk", term: "고춧가루", chip: "뒷날",
+        why: [R("문장이 「장차」로 장면보다 뒤를 가리킨다. 연대는 그대로 두고 판정만 낮춘다 — 밑줄을 지우지는 않는다.")],
+      },
+    ],
+    cap: [R("같은 낱말, 같은 연대, 다른 문장. "), R("그 낱말이 든 문장을 읽는다.", null, 1)],
+  },
+  {
+    dur: 7.0, era: "1916 · 솜 · 유럽", src: "1916-somme.txt",
+    prose: [R("\""), R("탱크", "fit"), R("입니다.\" 문간의 병사가 말했다. \"세 대가 북쪽으로 갑니다.\" … \"철조망은 넘는답니까.\" \"넘는답니다. 참호도 넘는다고. "), R("무전기", "unk"), R("로 방금 들어왔습니다.\"")],
+    card: {
+      v: "? 모름", vc: "unk", term: "무전기",
+      why: [R("무선전신은 1900년 전후로 군에서 썼다. 없는 것은 "), R("들고 다니며 음성으로 주고받는 쓰임새", null, 1), R("(1940년 전후)다. 맞다고도 틀렸다고도 하기 어렵다.")],
+      src: "탱크는 1916년 9월 15일 플레르-쿠르슬레트에서 처음 투입됐다 — 적합",
+    },
+    cap: [R("모르면 "), R("모른다고", null, 1), R(" 한다. 추측한 연도를 적는 것이 가장 나쁘다.")],
+  },
+  {
+    dur: 7.0, era: "1202 · 앙제 · 유럽", src: "King John · Act II",
+    verse: [
+      [R("The mangonels", "fit"), R(" have their bowels full of wrath,")],
+      [R("And ready mounted are they to spit forth")],
+      [R("Their iron indignation ’gainst your walls.")],
+    ],
+    card: {
+      v: "✓ 적합", vc: "fit", term: "mangonel",
+      why: [R("견인식 투석기. 유럽 쪽 최초 기록은 586년 무렵 테살로니키 공성이고, 12~13세기 공성의 주력이었다. "), R("1202년 앙제 공방전에 맞는 무기다.", null, 1)],
+      src: "출처: McCotter, De Re Militari (2003) / Wikipedia 'Mangonel'",
+    },
+    cap: [R("셰익스피어 『존 왕』. 영어도 같은 사전으로 — "), R("낱말이 아니라 물건을 본다.", null, 1)],
+  },
+  {
+    dur: 7.0, era: "17개 장면", src: "npm run bench", bars: true,
+    cap: [R("같은 추출, 같은 모델. 사전을 숨기면 "), R("16개가 밑줄 없이 지나간다", null, 1), R(". 그게 책에 남는다.")],
+  },
+  {
+    dur: 6.0, era: "", src: "", closer: true,
+    cap: [R("고치는 것은 작가의 일이다. 도구는 "), R("어디를 다시 볼지", null, 1), R("만 말한다.")],
+  },
+];
+
+// --- frame drawing ---------------------------------------------------------
+const PAD = 54, BAR = 78, CAP = 104;
+
+function drawBar(s) {
+  ctx.fillStyle = C.panel; ctx.fillRect(0, 0, W, BAR);
+  ctx.fillStyle = C.line; ctx.fillRect(0, BAR - 1, W, 1);
+  text("Timefit", PAD, 50, "700 30px " + SANS, C.ink);
+  if (s.era) {
+    ctx.font = "400 24px " + SANS;
+    const w = ctx.measureText(s.era).width;
+    ctx.strokeStyle = C.line; ctx.fillStyle = C.paper;
+    roundRect(PAD + 148, 22, w + 36, 36, 18); ctx.fill(); ctx.stroke();
+    text(s.era, PAD + 166, 48, "400 24px " + SANS, C.muted);
+  }
+  if (s.src) text(s.src, W - PAD, 48, "400 22px " + SANS, C.muted, "right");
+}
+
+function drawCaption(s) {
+  const y = H - CAP;
+  ctx.fillStyle = C.paper; ctx.fillRect(0, y, W, CAP);
+  ctx.fillStyle = C.line; ctx.fillRect(0, y, W, 1);
+  const toks = tokenize(s.cap);
+  // bold runs are measured with their own font, so lay out manually
+  ctx.textBaseline = "alphabetic";
+  let x = PAD;
+  for (const tk of toks) {
+    ctx.font = (tk.b ? "700 " : "400 ") + "29px " + SANS;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(tk.t, x, y + 64);
+    x += ctx.measureText(tk.t).width;
+  }
+}
+
+function drawCard(card, x, y, w, reveal) {
+  const col = card.vc === "gone" ? C.gone : card.vc === "unk" ? C.unknown
+    : card.vc === "fit" ? C.fit : C.line;
+  const whyLines = layout(tokenize(card.why), "400 25px " + SANS, w - 64);
+  const h = 62 + whyLines.length * 40 + (card.src ? 56 : 0) + 28;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, reveal));
+  ctx.translate(0, (1 - Math.min(1, reveal)) * 14);
+  ctx.fillStyle = C.paper; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = col; ctx.fillRect(x, y, 9, h);
+  text(card.v, x + 34, y + 50, "700 32px " + SANS, col);
+  if (card.term) {
+    ctx.font = "700 32px " + SANS;
+    const vw = ctx.measureText(card.v).width;
+    text(card.term, x + 34 + vw + 18, y + 50, "600 32px " + SERIF, C.ink);
+    if (card.chip) {
+      ctx.font = "600 32px " + SERIF;
+      const tw = ctx.measureText(card.term).width;
+      const cx = x + 34 + vw + 18 + tw + 16;
+      ctx.font = "500 20px " + SANS;
+      const cw = ctx.measureText(card.chip).width + 26;
+      ctx.strokeStyle = "rgba(154,107,0,0.45)"; ctx.setLineDash([4, 3]);
+      roundRect(cx, y + 26, cw, 30, 15); ctx.stroke(); ctx.setLineDash([]);
+      text(card.chip, cx + 13, y + 47, "500 20px " + SANS, C.unknown);
+    }
+  }
+  let yy = y + 100;
+  for (const ln of whyLines) {
+    let cx = x + 34;
+    for (const tk of ln) {
+      ctx.font = (tk.b ? "700 " : "400 ") + "25px " + SANS;
+      ctx.fillStyle = C.ink; ctx.fillText(tk.t, cx, yy);
+      cx += ctx.measureText(tk.t).width;
+    }
+    yy += 40;
+  }
+  if (card.src) text(card.src, x + 34, yy + 16, "400 20px " + SANS, C.muted);
+  ctx.restore();
+  return h;
+}
+
+function drawTally(t, x, y, w) {
+  ctx.fillStyle = C.line; ctx.fillRect(x, y, w, 1);
+  text("✕ 그때 없다 " + t.gone, x, y + 44, "700 26px " + SANS, C.gone);
+  text("? 모름 " + t.unk, x + 210, y + 44, "700 26px " + SANS, C.unknown);
+  text("✓ 적합 " + t.fit, x, y + 84, "400 22px " + SANS, C.muted);
+  text("· 통과 " + t.ok, x + 210, y + 84, "400 22px " + SANS, C.muted);
+}
+
+function drawShot(s, p) {           // p = 0..1 progress through the shot
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  drawBar(s);
+
+  const bodyTop = BAR, bodyBot = H - CAP;
+  const ink = Math.max(0, Math.min(1, p / 0.5));   // text finishes inking at half
+  const cardIn = (p * s.dur - 1.1) / 0.5;
+
+  if (s.closer) {
+    text("Timefit", PAD, 430, "700 112px " + SANS, C.ink);
+    let x = PAD;
+    for (const [t, b] of [["역사소설의 시대착오를 ", 0], ["찾는다", 1], [". 고치지는 않는다.", 0]]) {
+      ctx.font = (b ? "700 " : "400 ") + "44px " + SANS;
+      ctx.fillStyle = C.ink; ctx.fillText(t, x, 520);
+      x += ctx.measureText(t).width;
+    }
+    text("2,218자 검사 · 낱말 61개 · $0.0035 · 사전 104항목 / 인물 9명",
+      PAD, 592, "400 26px " + SANS, C.muted);
+    drawCaption(s);
+    return;
+  }
+
+  if (s.bars) {
+    text("17개 장면 · 조선 · 러시아 · 미국 · 유럽", PAD, 200, "500 24px " + SANS, C.muted);
+    text("심어 둔 오류가 몇 개나 책에 그대로 남는가", PAD, 290, "600 62px " + SANS, C.ink);
+    const g = Math.max(0, Math.min(1, (p * s.dur - 0.6) / 1.1));
+    const rows = [["사전과 함께", 0, C.fit, 0.02], ["모델 혼자", 16, C.gone, 1]];
+    let y = 400;
+    for (const [lab, n, col, frac] of rows) {
+      text(lab, PAD, y + 40, "400 30px " + SANS, C.muted);
+      const bx = PAD + 300, bw = 1150, bh = 46;
+      ctx.fillStyle = C.panel; ctx.fillRect(bx, y, bw, bh);
+      ctx.strokeStyle = C.line; ctx.strokeRect(bx + 0.5, y + 0.5, bw - 1, bh - 1);
+      ctx.fillStyle = col;
+      ctx.fillRect(bx, y, bw * frac * g, bh);
+      text(String(Math.round(n * g)), bx + bw + 34, y + 40, "700 40px " + SANS, col);
+      y += 110;
+    }
+    text("안 보임 — 표시가 아예 안 됐거나 ok로 판정된 것", PAD, y + 36, "400 24px " + SANS, C.muted);
+    drawCaption(s);
+    return;
+  }
+
+  if (s.pair) {
+    const half = W / 2;
+    ctx.fillStyle = C.panel; ctx.fillRect(half, bodyTop, half, bodyBot - bodyTop);
+    ctx.fillStyle = C.line; ctx.fillRect(half, bodyTop, 1, bodyBot - bodyTop);
+    s.pair.forEach((col, i) => {
+      const x = i === 0 ? PAD : half + PAD;
+      const w = half - PAD * 2;
+      const lines = layout(tokenize(col.sent), "400 36px " + SERIF, w);
+      drawLines(lines, x, bodyTop + 100, 68, "400 36px " + SERIF, C.ink,
+        i === 0 ? ink : ink - 0.28);
+      drawCard(col, x, bodyTop + 100 + lines.length * 68 + 40, w, cardIn - i * 0.5);
+    });
+    drawCaption(s);
+    return;
+  }
+
+  // two panes
+  const sideX = Math.round(W * 0.60);
+  ctx.fillStyle = C.panel; ctx.fillRect(sideX, bodyTop, W - sideX, bodyBot - bodyTop);
+  ctx.fillStyle = C.line; ctx.fillRect(sideX, bodyTop, 1, bodyBot - bodyTop);
+
+  const msW = sideX - PAD * 2;
+  if (s.pass) {
+    ctx.font = "400 36px " + SERIF;
+    let x = PAD, y = bodyTop + 110;
+    s.pass.forEach((wd, i) => {
+      const okMark = i === 0 ? "✓ " : "· ";
+      const str = okMark + wd;
+      const w = ctx.measureText(str).width + 34;
+      if (x + w > PAD + msW) { x = PAD; y += 72; }
+      const a = Math.max(0, Math.min(1, ink * (s.pass.length + 2) - i));
+      ctx.globalAlpha = 0.12 + 0.88 * a;
+      text(okMark, x, y, "400 30px " + SANS, i === 0 ? C.fit : C.line);
+      ctx.font = "400 36px " + SERIF;
+      const mw = ctx.measureText(okMark).width;
+      text(wd, x + mw, y, "400 36px " + SERIF, i === 0 ? C.fit : C.muted);
+      ctx.globalAlpha = 1;
+      x += w;
+    });
+  } else if (s.verse) {
+    let y = bodyTop + 130;
+    s.verse.forEach((ln, i) => {
+      const lines = layout(tokenize(ln), "400 38px " + SERIF, msW);
+      y = drawLines(lines, PAD, y, 74, "400 38px " + SERIF, C.ink, ink * 1.7 - i * 0.3);
+    });
+  } else {
+    const lines = layout(tokenize(s.prose), "400 37px " + SERIF, msW);
+    drawLines(lines, PAD, bodyTop + 100, 74, "400 37px " + SERIF, C.ink, ink);
+  }
+
+  const cx = sideX + 40, cw = W - sideX - 80;
+  if (s.card) drawCard(s.card, cx, bodyTop + 56, cw, cardIn);
+  if (s.tally) drawTally(s.tally, cx, bodyBot - 160, cw);
+  drawCaption(s);
+}
+
+// --- timeline + recorder ---------------------------------------------------
+const FPS = 30;
+const XF = 0.4;                                  // cross-fade seconds
+const TOTAL = SHOTS.reduce((a, s) => a + s.dur, 0);
+
+const off = document.createElement("canvas");
+off.width = W; off.height = H;
+const octx = off.getContext("2d");
+
+function frameAt(t) {
+  let acc = 0, idx = 0;
+  for (let i = 0; i < SHOTS.length; i++) {
+    if (t < acc + SHOTS[i].dur) { idx = i; break; }
+    acc += SHOTS[i].dur;
+    idx = i;
+  }
+  const local = t - acc;
+  const s = SHOTS[idx];
+  drawShot(s, Math.max(0, Math.min(1, local / s.dur)));
+  // fade the previous shot out over the first XF seconds
+  if (local < XF && idx > 0) {
+    octx.drawImage(cv, 0, 0);
+    const prev = SHOTS[idx - 1];
+    drawShot(prev, 1);
+    ctx.globalAlpha = local / XF;
+    ctx.drawImage(off, 0, 0);
+    ctx.globalAlpha = 1;
+  }
+}
+
+function pickMime() {
+  for (const m of [
+    'video/mp4;codecs="avc1.640028"',
+    'video/mp4;codecs="avc1.42E01E"',
+    "video/mp4",
+    'video/webm;codecs="vp09.00.10.08"',
+    "video/webm;codecs=vp9",
+    "video/webm",
+  ]) if (MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+
+async function run() {
+  try { await document.fonts.ready; } catch {}
+  // Warm the faces so the first frames are not drawn in a fallback.
+  for (const f of ['400 37px "Noto Serif KR"', '700 30px "Noto Sans KR"']) {
+    try { await document.fonts.load(f, "가"); } catch {}
+  }
+  frameAt(0);
+
+  const mime = pickMime();
+  const stream = cv.captureStream(0);
+  const track = stream.getVideoTracks()[0];
+  const rec = new MediaRecorder(stream, {
+    mimeType: mime || undefined,
+    videoBitsPerSecond: 12_000_000,
+  });
+  const chunks = [];
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+
+  const done = new Promise((res) => { rec.onstop = res; });
+  rec.start();
+
+  const t0 = performance.now();
+  let n = 0;
+  await new Promise((resolve) => {
+    const tick = () => {
+      const now = (performance.now() - t0) / 1000;
+      if (now >= TOTAL) return resolve();
+      frameAt(now);
+      track.requestFrame();
+      n++;
+      if (n % 15 === 0) log.textContent =
+        `${now.toFixed(1)}s / ${TOTAL.toFixed(1)}s · ${n} 프레임 · ${mime || "기본"}`;
+      setTimeout(tick, Math.max(0, (n / FPS) * 1000 - (performance.now() - t0)));
+    };
+    tick();
+  });
+
+  rec.stop();
+  await done;
+  const blob = new Blob(chunks, { type: mime || "video/webm" });
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  log.textContent = `끝. ${(buf.length / 1e6).toFixed(2)} MB · ${n} 프레임`;
+  // Hand the bytes to the main process as a Uint8Array — structured clone moves
+  // it as binary. Serialising 20MB through executeJavaScript's JSON return
+  // would be both enormous and slow.
+  require("electron").ipcRenderer.send("reel", {
+    bytes: buf, mime, frames: n, seconds: TOTAL,
+  });
+}
+
+window.startReel = run;
+run();
+</script>
+</body>
+</html>

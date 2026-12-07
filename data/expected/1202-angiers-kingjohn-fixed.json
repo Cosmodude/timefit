@@ -1,0 +1,18 @@
+{
+  "_comment": "위와 같은 대문에서 대포를 1202년의 공성 무기로 바꾼 판. cannons -> mangonels, bullets wrapp'd in fire -> brands and stones of fire. 만고넬은 12~13세기에 흔히 쓴 비틀림식 투석기다. 고친 뒤에는 표시가 없어야 한다.",
+  "must_flag": {},
+  "must_be_silent": [
+    "walls",
+    "trumpet",
+    "gates",
+    "siege",
+    "stones",
+    "lime",
+    "citizens",
+    "flags",
+    "town",
+    "king",
+    "mangonels",
+    "brands"
+  ]
+}

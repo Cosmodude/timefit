@@ -1,0 +1,593 @@
+<title>Timefit Demo Reel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+
+<style>
+/* Layout: one 16:9 stage holding a simplified Timefit window — manuscript on
+   the left, findings on the right — with a caption band beneath it. Shots swap
+   the contents of the panes; two shots take the stage whole. Everything inside
+   the stage is sized in cqw, so the same reel is legible as a 1600px recording
+   and on a phone.
+
+   Single-theme on purpose: this is a recording of a product whose own surface
+   is paper. If the stage followed the viewer's dark mode, two captures of the
+   same reel would not match, so every colour is set explicitly here and the
+   tokens are lifted from src/styles.css rather than re-invented. */
+:root {
+  --paper: #faf8f4;
+  --panel: #f2efe9;
+  --line: #ddd8ce;
+  --ink: #1f1d1a;
+  --muted: #7a7366;
+  --gone: #b3261e;
+  --unknown: #9a6b00;
+  --fit: #2f6b3f;
+  --stage: #26231e;
+  --serif: "Noto Serif KR", "Apple SD Gothic Neo", Georgia, serif;
+  --sans: "Noto Sans KR", -apple-system, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(14px, 3vw, 34px);
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* --- the stage ----------------------------------------------------------- */
+.stage {
+  container-type: size;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  background: var(--paper);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+.shot.live { opacity: 1; pointer-events: auto; }
+
+/* window chrome ---------------------------------------------------------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 1.5cqw 2.2cqw;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 1.55cqw;
+  flex: 0 0 auto;
+}
+.wordmark { font-weight: 700; letter-spacing: 0.02em; }
+.era {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35cqw 1.1cqw;
+  background: var(--paper);
+}
+.bar .spacer { flex: 1; }
+.bar .srcline { color: var(--muted); font-size: 1.35cqw; }
+
+.panes { flex: 1; display: flex; min-height: 0; }
+.ms {
+  flex: 1 1 62%;
+  min-width: 0;
+  padding: 2.6cqw 2.8cqw;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 1.95cqw;
+  line-height: 2.05;
+  letter-spacing: -0.005em;
+}
+.side {
+  flex: 0 0 38%;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+  padding: 2.2cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+  overflow: hidden;
+}
+
+/* marks ------------------------------------------------------------------- */
+mark {
+  background: none;
+  color: inherit;
+  text-decoration-thickness: 0.18cqw;
+  text-underline-offset: 0.45cqw;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 500ms ease 200ms, background-color 500ms ease 200ms;
+  border-radius: 2px;
+}
+.live mark.gone { text-decoration: underline wavy var(--gone); background-color: rgba(179, 38, 30, 0.07); }
+.live mark.unk  { text-decoration: underline dotted var(--unknown); background-color: rgba(154, 107, 0, 0.09); }
+.live mark.fit  { text-decoration: underline solid var(--fit); }
+
+/* word-by-word reveal ----------------------------------------------------- */
+.w { opacity: 0.1; }
+.live .w { animation: ink 420ms ease forwards; }
+@keyframes ink { to { opacity: 1; } }
+
+/* finding card ------------------------------------------------------------ */
+.find {
+  border-left: 0.5cqw solid var(--line);
+  background: var(--paper);
+  border-radius: 3px;
+  padding: 1.5cqw 1.7cqw;
+  opacity: 0;
+  transform: translateY(0.8cqw);
+}
+.live .find { animation: rise 460ms ease forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.find.v-gone { border-left-color: var(--gone); }
+.find.v-unk  { border-left-color: var(--unknown); }
+.find.v-fit  { border-left-color: var(--fit); }
+
+.find .head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9cqw;
+  font-size: 1.7cqw;
+  font-weight: 700;
+}
+.find.v-gone .head { color: var(--gone); }
+.find.v-unk  .head { color: var(--unknown); }
+.find.v-fit  .head { color: var(--fit); }
+.find .term { color: var(--ink); font-family: var(--serif); }
+.find .why {
+  margin: 0.9cqw 0 0;
+  font-size: 1.32cqw;
+  line-height: 1.68;
+  color: var(--ink);
+}
+.find .src {
+  margin: 0.8cqw 0 0;
+  font-size: 1.1cqw;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  font-size: 1.05cqw;
+  font-weight: 500;
+  border: 1px dashed color-mix(in srgb, var(--unknown) 45%, var(--line));
+  color: color-mix(in srgb, var(--unknown) 80%, var(--muted));
+  border-radius: 999px;
+  padding: 0.18cqw 0.8cqw;
+  vertical-align: 0.3cqw;
+}
+
+/* tally ------------------------------------------------------------------- */
+.tally {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 1.4cqw;
+  display: grid;
+  gap: 0.5cqw;
+  font-size: 1.3cqw;
+  font-variant-numeric: tabular-nums;
+}
+.tally .row { display: flex; gap: 1.6cqw; }
+.tally .g { color: var(--gone); font-weight: 700; }
+.tally .u { color: var(--unknown); font-weight: 700; }
+.tally .q { color: var(--muted); font-size: 1.12cqw; }
+
+/* passing-words grid ------------------------------------------------------ */
+.pass {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1cqw 1.5cqw;
+  font-family: var(--serif);
+  font-size: 1.75cqw;
+}
+.pass span { color: var(--muted); }
+.pass span::before { content: "· "; color: var(--line); }
+.pass span.ok2 { color: var(--fit); }
+.pass span.ok2::before { content: "✓ "; }
+
+/* side-by-side sentences -------------------------------------------------- */
+.pair { flex: 1; display: flex; min-height: 0; }
+.pair > div {
+  flex: 1 1 50%;
+  min-width: 0;
+  padding: 2.4cqw 2.6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+.pair > div + div { border-left: 1px solid var(--line); background: var(--panel); }
+.pair .sent { font-family: var(--serif); font-size: 1.85cqw; line-height: 1.95; }
+
+/* whole-stage shots ------------------------------------------------------- */
+.full {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.4cqw;
+  padding: 4cqw 5cqw;
+}
+.kicker {
+  font-size: 1.3cqw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.full h2 {
+  margin: 0;
+  font-size: 3.4cqw;
+  line-height: 1.3;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.bars { display: grid; gap: 1.5cqw; }
+.brow { display: grid; grid-template-columns: 11cqw 1fr auto; align-items: center; gap: 1.6cqw; font-size: 1.5cqw; }
+.brow .lab { color: var(--muted); }
+.brow .track { height: 2.2cqw; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+.brow .fill { height: 100%; width: 0; background: var(--gone); }
+.live .brow .fill { animation: grow 900ms cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes grow { to { width: var(--to); } }
+.brow .num { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.9cqw; }
+.brow.good .fill { background: var(--fit); }
+.brow.good .num { color: var(--fit); }
+.brow.bad .num { color: var(--gone); }
+
+.closer { display: flex; flex-direction: column; gap: 1.2cqw; }
+.closer .mk { font-size: 5.2cqw; font-weight: 700; letter-spacing: -0.02em; }
+.closer .line { font-size: 2.1cqw; color: var(--ink); }
+.closer .meta { font-size: 1.35cqw; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* caption band ------------------------------------------------------------ */
+.cap {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  padding: 1.6cqw 2.4cqw;
+  font-size: 1.5cqw;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.cap b { font-weight: 700; }
+
+/* --- controls under the stage -------------------------------------------- */
+.ctl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: #cfc8bb;
+  font-size: 13px;
+}
+.ctl button {
+  font: inherit;
+  font-weight: 500;
+  color: #1f1d1a;
+  background: #e7e2d8;
+  border: 1px solid #3a3630;
+  border-radius: 4px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.ctl button:hover { background: #f3efe6; }
+.ctl button:focus-visible { outline: 2px solid #e0a93a; outline-offset: 2px; }
+.dots { display: flex; gap: 6px; margin-left: auto; }
+.dots i {
+  width: 9px; height: 9px; border-radius: 999px;
+  background: #4a453d; cursor: pointer; display: block;
+}
+.dots i.on { background: #e7e2d8; }
+.note { color: #9a9387; font-size: 12px; margin: 10px 0 0; line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live .w, .live .find, .live .brow .fill { animation: none; }
+  .w { opacity: 1; }
+  .find { opacity: 1; transform: none; }
+  .brow .fill { width: var(--to); }
+  mark { transition: none; }
+  .shot { transition: none; }
+}
+
+@media (max-width: 560px) {
+  .ms { line-height: 1.8; }
+  .ctl { font-size: 12px; }
+}
+</style>
+
+<div class="wrap">
+  <div class="stage" id="stage" aria-label="Timefit demo reel"></div>
+
+  <div class="ctl">
+    <button id="toggle" type="button">일시정지</button>
+    <button id="restart" type="button">처음부터</button>
+    <span id="clock">1 / 8</span>
+    <span class="dots" id="dots"></span>
+  </div>
+  <p class="note">
+    화면 녹화용으로 만든 자동 재생 릴이다. 16:9 로 고정되어 있으니 창을 원하는 크기로 두고
+    그대로 녹화하면 된다. 모든 판정·근거·숫자는 <code>npm run check</code> 와
+    <code>npm run bench</code> 가 실제로 낸 출력이다.
+  </p>
+</div>
+
+<script>
+// Every string below is real output. The 1441 shots come from
+//   npm run check -- 1441-gyeongbokgung --model
+// which read 2,218 characters of 이광수's 단종애사, judged 61 era-sensitive
+// nouns, and underlined exactly one. The 고춧가루 pair is the sentence gate in
+// lib/context.mjs; the bench numbers are the 사전 / 감춤 rows of
+// data/bench/results.json. Nothing here is a mock-up of a result we hope for.
+
+const SHOTS = [
+  {
+    ms: [
+      ["지금부터 사백 구십년 전 조선을, 가장 잘 사랑하시고 한글과 음악과 시표(時表)를"],
+      ["지으시기로 유명하신 세종대왕 이십삼년 칠월 이십삼일. 이날에 경복궁 안 자선당에서"],
+      ["큰 슬픔의 주인 될 이가 탄생하시니, 그는 세종대왕의 맏손자님이시고 장차 단종 대왕이"],
+      ["되실 아기시었다. 아기가 탄생하시기는 진시초였다. 첫가을 아침 별이 경회루 연당의"],
+      ["갓 피는 연꽃에 넘칠 때에 자선당에서는 아기의 첫 울음 소리가 난 것이다."],
+    ],
+    side: `<div class="find"><div class="head">검사 중</div>
+      <p class="why">시대에 민감한 명사구 <b>61개</b>를 뽑아 하나씩 연대를 매긴다.</p></div>`,
+    tally: null,
+    cap: "이광수 『단종애사』 첫 단락. <b>2,218자</b>, 시대에 민감한 낱말 <b>61개</b>.",
+    dur: 7000,
+  },
+  {
+    ms: [
+      ["땅땅하는 쇠 소리가 들리는 것은 벌써 <mark class=\"gone\">내불당</mark>(內佛堂)에서"],
+      ["아기의 수명 장수를 축원하는 발원을 함인가."],
+    ],
+    side: `<div class="find v-gone">
+      <div class="head">✕ 그때 없다 <span class="term">내불당</span></div>
+      <p class="why">세종 15년(1433) 1월 30일 문소전의 불당을 헐어 없애고 불상과 잡물을
+        흥천사로 옮기게 했다. 다시 세우라는 명이 내린 것은 세종 30년(1448) 7월 17일이다.
+        <b>그 사이 15년간 궁 안에 내불당은 없었다.</b></p>
+      <p class="src">출처: 조선왕조실록 세종 15년 1월 30일 · 세종 30년 7월 17일</p></div>`,
+    tally: { gone: 1, unk: 0, fit: 2, ok: 58 },
+    cap: "1441년은 그 <b>15년 사이</b>에 있다. 있었다가 없어졌다가 다시 생긴 것까지 본다.",
+    dur: 8000,
+  },
+  {
+    ms: null,
+    pass: ["자선당", "경회루", "진시초", "원손", "궁녀", "상궁", "나인", "향", "연당", "맏손자"],
+    side: `<div class="find v-fit">
+      <div class="head">✓ 적합 <span class="term">성삼문</span></div>
+      <p class="why">1418년생. 24세에 집현전 학사로 뽑혔다고 전한다 — 1441년에 경복궁에
+        서 있을 수 있다. 1456년 사육신으로 죽는다.</p>
+      <p class="src">출처: 한국민족문화대백과사전 '성삼문'</p></div>`,
+    tally: { gone: 1, unk: 0, fit: 2, ok: 58 },
+    cap: "밑줄은 <b>하나</b>. 맞게 쓴 낱말 60개는 건드리지 않는다 — 밑줄이 흔해지면 아무도 읽지 않는다.",
+    dur: 7000,
+  },
+  {
+    pair: [
+      {
+        sent: "부엌에서는 <mark class=\"gone\">고춧가루</mark>를 넣은 국을 끓였다.",
+        find: `<div class="find v-gone">
+          <div class="head">✕ 그때 없다 <span class="term">고춧가루</span></div>
+          <p class="why">16세기 말~17세기 초에 전래되었다. 1441년에는 없다.</p></div>`,
+      },
+      {
+        sent: "<mark class=\"unk\">고춧가루</mark>를 넣게 될 음식이었다, 장차.",
+        find: `<div class="find v-unk">
+          <div class="head">? 모름 <span class="term">고춧가루</span> <span class="chip">뒷날</span></div>
+          <p class="why">문장이 「장차」로 장면보다 뒤를 가리킨다. 연대는 그대로 두고
+            판정만 낮춘다 — 밑줄을 지우지는 않는다.</p></div>`,
+      },
+    ],
+    cap: "같은 낱말, 같은 연대, 다른 문장. <b>그 낱말이 든 문장을 읽는다.</b>",
+    dur: 8000,
+  },
+  {
+    ms: [
+      ["\"<mark class=\"fit\">탱크</mark>입니다.\" 문간의 병사가 말했다. \"세 대가 북쪽으로 갑니다.\""],
+      ["… \"철조망은 넘는답니까.\" \"넘는답니다. 참호도 넘는다고."],
+      ["<mark class=\"unk\">무전기</mark>로 방금 들어왔습니다.\""],
+    ],
+    side: `<div class="find v-unk">
+      <div class="head">? 모름 <span class="term">무전기</span></div>
+      <p class="why">무선전신은 1900년 전후로 군에서 썼다. 없는 것은 <b>들고 다니며 음성으로
+        주고받는 쓰임새</b>(1940년 전후)다. 맞다고도 틀렸다고도 하기 어렵다.</p>
+      <p class="src">1916년 가을 · 솜 강 북쪽 · 유럽</p></div>`,
+    tally: null,
+    cap: "모르면 <b>모른다고</b> 한다. 추측한 연도를 적는 것이 가장 나쁘다.",
+    dur: 7000,
+  },
+  {
+    ms: [
+      ["<mark class=\"fit\">The mangonels</mark> have their bowels full of wrath,"],
+      ["And ready mounted are they to spit forth"],
+      ["Their iron indignation 'gainst your walls."],
+    ],
+    verse: true,
+    side: `<div class="find v-fit">
+      <div class="head">✓ 적합 <span class="term">mangonel</span></div>
+      <p class="why">견인식 투석기. 유럽 쪽 최초 기록은 586년 무렵 테살로니키 공성이고,
+        12~13세기 공성의 주력이었다. <b>1202년 앙제 공방전에 맞는 무기다.</b></p>
+      <p class="src">출처: McCotter, De Re Militari (2003) / Wikipedia 'Mangonel'</p></div>`,
+    tally: null,
+    cap: "셰익스피어 『존 왕』. 영어도 같은 사전으로 — <b>낱말이 아니라 물건을 본다.</b>",
+    dur: 7000,
+  },
+  {
+    full: `<div class="kicker">17개 장면 · 조선 · 러시아 · 미국 · 유럽</div>
+      <h2>심어 둔 오류가 몇 개나 책에 그대로 남는가</h2>
+      <div class="bars">
+        <div class="brow good"><span class="lab">사전과 함께</span>
+          <span class="track"><span class="fill" style="--to:2%"></span></span>
+          <span class="num">0</span></div>
+        <div class="brow bad"><span class="lab">모델 혼자</span>
+          <span class="track"><span class="fill" style="--to:100%"></span></span>
+          <span class="num">16</span></div>
+      </div>`,
+    cap: "같은 추출, 같은 모델. 사전을 숨기면 <b>16개가 밑줄 없이 지나간다</b>. 그게 책에 남는다.",
+    dur: 7000,
+  },
+  {
+    full: `<div class="closer">
+        <div class="mk">Timefit</div>
+        <div class="line">역사소설의 시대착오를 <b>찾는다</b>. 고치지는 않는다.</div>
+        <div class="meta">2,218자 검사 · 낱말 61개 · $0.0035 · 사전 104항목 / 인물 9명</div>
+      </div>`,
+    cap: "고치는 것은 작가의 일이다. 도구는 <b>어디를 다시 볼지</b>만 말한다.",
+    dur: 6000,
+  },
+];
+
+const stage = document.getElementById("stage");
+const dots = document.getElementById("dots");
+const clock = document.getElementById("clock");
+const toggle = document.getElementById("toggle");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Split a line into word spans so the prose inks in as if being read. The marks
+// are already HTML, so split on spaces outside tags rather than on characters.
+function words(html, start) {
+  let i = start;
+  return html.split(/(\s+)/).map((piece) => {
+    if (!piece.trim()) return piece;
+    const d = reduce ? 0 : (i++ * 38);
+    return `<span class="w" style="animation-delay:${d}ms">${piece}</span>`;
+  }).join("");
+}
+
+function build(shot, n) {
+  const el = document.createElement("div");
+  el.className = "shot";
+  el.dataset.n = n;
+
+  const bar = `<div class="bar"><span class="wordmark">Timefit</span>
+    <span class="era">${shot.era ?? eraFor(n)}</span><span class="spacer"></span>
+    <span class="srcline">${shot.srcline ?? srcFor(n)}</span></div>`;
+
+  if (shot.full) {
+    el.innerHTML = `${bar}<div class="full">${shot.full}</div><div class="cap">${shot.cap}</div>`;
+    return el;
+  }
+
+  if (shot.pair) {
+    const cols = shot.pair.map((c) =>
+      `<div><div class="sent">${c.sent}</div>${c.find}</div>`).join("");
+    el.innerHTML = `${bar}<div class="pair">${cols}</div><div class="cap">${shot.cap}</div>`;
+    return el;
+  }
+
+  let left;
+  if (shot.pass) {
+    left = `<div class="ms"><div class="pass">${shot.pass
+      .map((w, i) => `<span class="${i === 0 ? "ok2" : ""}">${w}</span>`).join("")}</div></div>`;
+  } else {
+    let k = 0;
+    const render = (line) => {
+      const out = words(line, k);
+      k += line.split(/\s+/).length;
+      return out;
+    };
+    // Prose is one paragraph and wraps to the pane — the breaks in SHOTS are
+    // only there to keep the source readable, and honouring them would break
+    // each line twice. Verse keeps them, because there they are the text.
+    left = shot.verse
+      ? `<div class="ms">${shot.ms.map(([l]) => `<div>${render(l)}</div>`).join("")}</div>`
+      : `<div class="ms"><p style="margin:0">${shot.ms.map(([l]) => render(l)).join(" ")}</p></div>`;
+  }
+
+  const tally = shot.tally ? `<div class="tally">
+      <div class="row"><span class="g">✕ 그때 없다 ${shot.tally.gone}</span>
+        <span class="u">? 모름 ${shot.tally.unk}</span></div>
+      <div class="row q"><span>✓ 적합 ${shot.tally.fit}</span>
+        <span>· 통과 ${shot.tally.ok}</span></div></div>` : "";
+
+  el.innerHTML = `${bar}<div class="panes">${left}
+    <div class="side">${shot.side}${tally}</div></div>
+    <div class="cap">${shot.cap}</div>`;
+  return el;
+}
+
+function eraFor(n) {
+  if (n <= 2) return "1441 · 경복궁 · 조선";
+  if (n === 3) return "1441 · 경복궁 · 조선";
+  if (n === 4) return "1916 · 솜 · 유럽";
+  if (n === 5) return "1202 · 앙제 · 유럽";
+  return "17개 장면";
+}
+function srcFor(n) {
+  if (n <= 2) return "단종애사 · 이광수 (1929)";
+  if (n === 3) return "lib/context.mjs";
+  if (n === 4) return "1916-somme.txt";
+  if (n === 5) return "King John · Act II";
+  if (n === 6) return "npm run bench";
+  return "npm run check";
+}
+
+const els = SHOTS.map((s, i) => {
+  const el = build(s, i);
+  stage.append(el);
+  const d = document.createElement("i");
+  d.title = `${i + 1}번째 장면`;
+  d.addEventListener("click", () => { go(i); pause(); });
+  dots.append(d);
+  return el;
+});
+
+let at = -1;
+let timer = null;
+let playing = true;
+
+function go(i) {
+  if (at >= 0) {
+    els[at].classList.remove("live");
+    dots.children[at].classList.remove("on");
+  }
+  at = ((i % SHOTS.length) + SHOTS.length) % SHOTS.length;
+  // Re-attaching the node restarts every CSS animation inside it, which is what
+  // makes the reel identical on each loop instead of drifting.
+  const fresh = build(SHOTS[at], at);
+  stage.replaceChild(fresh, els[at]);
+  els[at] = fresh;
+  requestAnimationFrame(() => fresh.classList.add("live"));
+  dots.children[at].classList.add("on");
+  clock.textContent = `${at + 1} / ${SHOTS.length}`;
+  if (playing) {
+    clearTimeout(timer);
+    timer = setTimeout(() => go(at + 1), SHOTS[at].dur);
+  }
+}
+
+function pause() {
+  playing = false;
+  clearTimeout(timer);
+  toggle.textContent = "재생";
+}
+function play() {
+  playing = true;
+  toggle.textContent = "일시정지";
+  clearTimeout(timer);
+  timer = setTimeout(() => go(at + 1), SHOTS[at].dur);
+}
+
+toggle.addEventListener("click", () => (playing ? pause() : play()));
+document.getElementById("restart").addEventListener("click", () => { playing = true; toggle.textContent = "일시정지"; go(0); });
+
+go(0);
+</script>

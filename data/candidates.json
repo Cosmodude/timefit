@@ -1,0 +1,157 @@
+{
+  "_comment": "Terms to resolve against Wikidata. 'label' is the Korean label queried via rdfs:label@ko. Wikidata gives GLOBAL invention dates (P571/P575) only — it does not know when a thing reached Korea. That is what overrides.json is for.",
+  "things": [
+    {
+      "label": "커피",
+      "category": "음식"
+    },
+    {
+      "label": "회중시계",
+      "category": "물건"
+    },
+    {
+      "label": "자명종",
+      "category": "물건"
+    },
+    {
+      "label": "성냥",
+      "category": "물건"
+    },
+    {
+      "label": "감자",
+      "category": "음식"
+    },
+    {
+      "label": "고구마",
+      "category": "음식"
+    },
+    {
+      "label": "고추",
+      "category": "음식"
+    },
+    {
+      "label": "담배",
+      "category": "음식"
+    },
+    {
+      "label": "옥수수",
+      "category": "음식"
+    },
+    {
+      "label": "사진",
+      "category": "물건"
+    },
+    {
+      "label": "안경",
+      "category": "물건"
+    },
+    {
+      "label": "유리창",
+      "category": "가구"
+    },
+    {
+      "label": "전등",
+      "category": "가구"
+    },
+    {
+      "label": "기차",
+      "category": "물건"
+    },
+    {
+      "label": "등잔",
+      "category": "가구"
+    },
+    {
+      "label": "벼루",
+      "category": "가구"
+    },
+    {
+      "label": "붓",
+      "category": "가구"
+    },
+    {
+      "label": "갑옷",
+      "category": "무기"
+    },
+    {
+      "label": "화승총",
+      "category": "무기"
+    },
+    {
+      "label": "조총",
+      "category": "무기"
+    },
+    {
+      "label": "활",
+      "category": "무기"
+    },
+    {
+      "label": "도포",
+      "category": "옷"
+    },
+    {
+      "label": "갓",
+      "category": "옷"
+    },
+    {
+      "label": "두루마기",
+      "category": "옷"
+    },
+    {
+      "label": "나일론",
+      "category": "물건"
+    },
+    {
+      "label": "볼펜",
+      "category": "물건"
+    },
+    {
+      "label": "페니실린",
+      "category": "물건"
+    },
+    {
+      "label": "라디오",
+      "category": "물건"
+    },
+    {
+      "label": "손목시계",
+      "category": "물건"
+    },
+    {
+      "label": "지퍼",
+      "category": "옷"
+    },
+    {
+      "label": "소총",
+      "category": "무기"
+    },
+    {
+      "label": "순록",
+      "category": "물건"
+    },
+    {
+      "label": "모포",
+      "category": "가구"
+    }
+  ],
+  "people": [
+    {
+      "label": "이형상"
+    },
+    {
+      "label": "김만덕"
+    },
+    {
+      "label": "정약용"
+    },
+    {
+      "label": "이익"
+    },
+    {
+      "label": "김정희"
+    },
+    {
+      "label": "김구"
+    }
+  ]
+}

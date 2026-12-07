@@ -1,0 +1,1193 @@
+{
+  "_comment": "Hand-curated Korea-availability facts. This file is the authority — it outranks Wikidata, because Wikidata knows when a thing was invented somewhere, not when it reached Joseon.",
+  "_rules": [
+    "region + available_from = 그 지역에서 그 물건이 확인되는 가장 이른 해. 같은 낱말이 지역마다 다른 해를 가진다.",
+    "available_from = null -> 모름. 추측한 연도를 적는 것이 가장 나쁘다.",
+    "자료가 엇갈릴 때는 가장 이른 연대를 쓴다. 조용히 넘기는 쪽이 틀린 지적보다 낫다.",
+    "usage_from = 물건은 있었으나 그 장면의 쓰임새로는 나중인 경우. 판정은 '그때 없다'가 아니라 '모름'으로 간다.",
+    "disputed = 정설이 없는 항목. 발표에서 단정해 말하지 말 것.",
+    "verify = 아직 확인하지 못한 항목. 발표 전에 반드시 확인한다.",
+    "출처가 '조선왕조실록'인 항목은 실록을 인용한 2차 자료를 통해 확인한 것이고, 실록 원문을 직접 조회한 것은 아니다.",
+    "places_absent = 연대는 맞지만 그 장소에 있을 수 없는 것. 판정은 '모름'으로 가고 place_note를 보여 준다.",
+    "absent_between = [[부터, 까지], ...] 그 해에는 없었다. 있었다가 없어졌다가 다시 생긴 것(건물·제도)에 쓴다. available_from 하나로는 구멍을 적을 수 없다. until 이 null 이면 그 뒤로 다시 생기지 않았다는 뜻이다.",
+    "aliases = 같은 항목의 영어(로마자) 표기. 영어 원고도 같은 연대를 쓴다. 로마자는 대소문자를 무시하고 낱말 경계로 찾으며 복수형 하나를 허용한다. 한국어와 달리 머리말로 쪼개지 않는다 — 'ballpoint pen'이 'pen'으로 내려가면 1812년의 깃펜이 1938년이 된다."
+  ],
+  "things": [
+    {
+      "term": "커피",
+      "category": "음식",
+      "region": "조선",
+      "available_from": 1890,
+      "note": "조선에 커피가 들어온 시기는 1890년대로 본다. 1896년 고종이 마셨다는 이야기가 널리 알려져 있다.",
+      "source": "한국민족문화대백과사전",
+      "confidence": "high"
+    },
+    {
+      "term": "회중시계",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 1876,
+      "note": "품에 넣는 회중시계는 1876년 개항 이후에 들어와 퍼졌다. 순종과 흥선대원군이 썼다는 기록이 있다. 1631년에 들어온 것은 품에 넣는 시계가 아니라 탁상형 자명종이다.",
+      "source": "경향신문 '100년을 엿보다: 시계' / 국가유산청",
+      "confidence": "medium",
+      "note_confidence": "1702년이 아니라는 판정은 확실하다. 최초 유입 연도 자체는 자료마다 다르다."
+    },
+    {
+      "term": "자명종",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 1631,
+      "usage_from": 1876,
+      "usage_note": "1631년에 조선에 들어왔으나 궁중과 일부 사대부에 한정된 진귀품이었다. 1702년 제주 관아에 있었다고 보기는 어렵다. 값이 내려 퍼진 것은 개항 이후다.",
+      "note": "1631년(인조 9) 진주사 정두원이 명에서 천리경과 함께 들여왔다. 1669년 송이영이 그 원리로 혼천시계를 만들었다.",
+      "source": "조선왕조실록 인조 9년(1631) 7월 기사 / 국립국어원",
+      "confidence": "high"
+    },
+    {
+      "term": "성냥",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 1880,
+      "note": "황린 성냥은 개화기에 수입되었다. 조선 후기에는 부싯돌과 부시를 썼다.",
+      "source": "한국민족문화대백과사전",
+      "confidence": "high"
+    },
+    {
+      "term": "감자",
+      "category": "음식",
+      "region": "조선",
+      "available_from": 1824,
+      "note": "1824년(순조 24) 전래로 본다. 이규경의 『오주연문장전산고』에 명천 김씨가 북쪽에서 종자를 들여왔다는 설과 청나라 채삼자가 퍼뜨렸다는 설이 함께 실려 있다. 고구마보다 약 60년 늦다.",
+      "source": "『오주연문장전산고』 / 한국 감자 재래종의 역사적 고찰(KCI)",
+      "confidence": "high"
+    },
+    {
+      "term": "고구마",
+      "category": "음식",
+      "region": "조선",
+      "available_from": 1763,
+      "note": "1763년 조엄이 대마도에서 종자를 들여왔다.",
+      "source": "한국민족문화대백과사전 '고구마'",
+      "confidence": "high"
+    },
+    {
+      "term": "고추",
+      "category": "음식",
+      "region": "조선",
+      "available_from": 1600,
+      "note": "16세기 말~17세기 초에 전래되어 17세기 후반에는 널리 쓰였다. 1702년에는 문제가 없다.",
+      "source": "한국민족문화대백과사전 '고추'",
+      "confidence": "medium"
+    },
+    {
+      "term": "담배",
+      "category": "음식",
+      "region": "조선",
+      "available_from": 1610,
+      "note": "광해군 연간에 전래되어 17세기 중반에는 널리 퍼졌다. 1702년에는 문제가 없다.",
+      "source": "한국민족문화대백과사전 '담배'",
+      "confidence": "high"
+    },
+    {
+      "term": "옥수수",
+      "category": "음식",
+      "region": "조선",
+      "available_from": 1550,
+      "disputed": true,
+      "note": "정설이 없다. 중국에는 16세기 중엽에 들어왔고 조선 전래는 16세기설, 16세기 말설, 17세기설, 고려 원나라설이 모두 있다. 가장 이른 연대를 택해 1702년 장면에서는 넘긴다.",
+      "source": "동국대 HK+ / 나무위키 등 복수 자료 (상호 불일치)",
+      "confidence": "low"
+    },
+    {
+      "term": "사진",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 1880,
+      "note": "사진술은 1880년대에 들어왔다. 1883년 전후 촬영 기록이 있다.",
+      "source": "한국민족문화대백과사전 '사진'",
+      "confidence": "high"
+    },
+    {
+      "term": "안경",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 1590,
+      "usage_from": 1780,
+      "usage_note": "1702년에는 사대부 한정의 진귀품이었다. 민간에 퍼진 것은 전래 후 약 200년이 지나서다.",
+      "note": "16세기 말 임진왜란 전후에 전래되었다. 현존 최고(最古)는 김성일(1538~1593)의 안경이고, 문헌상 가장 이른 기록은 이수광의 『지봉유설』이다.",
+      "source": "『지봉유설』 / 월간중앙 '물건의 역사: 안경'",
+      "confidence": "high"
+    },
+    {
+      "term": "유리창",
+      "category": "가구",
+      "region": "조선",
+      "available_from": 1876,
+      "note": "1876년 개항 이후 외국인과 일본인이 창유리를 들여와 집을 짓기 시작했다. 명동성당에 유리창이 끼워진 것이 1898년이다. 조선 후기 창은 창호지를 발랐다.",
+      "source": "한국판유리공업협회 '우리나라 유리발전사'",
+      "confidence": "high"
+    },
+    {
+      "term": "전등",
+      "category": "가구",
+      "region": "조선",
+      "available_from": 1887,
+      "note": "1887년 경복궁 건청궁에 전등이 처음 켜졌다.",
+      "source": "한국민족문화대백과사전 '전등'",
+      "confidence": "high"
+    },
+    {
+      "term": "기차",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 1899,
+      "note": "1899년 경인선 개통이 최초다.",
+      "source": "한국민족문화대백과사전 '경인선'",
+      "confidence": "high"
+    },
+    {
+      "term": "등잔",
+      "category": "가구",
+      "region": "조선",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "confidence": "high"
+    },
+    {
+      "term": "벼루",
+      "category": "가구",
+      "region": "조선",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "confidence": "high"
+    },
+    {
+      "term": "붓",
+      "category": "가구",
+      "region": "조선",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "confidence": "high"
+    },
+    {
+      "term": "갑옷",
+      "category": "무기",
+      "region": "조선",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "confidence": "high"
+    },
+    {
+      "term": "활",
+      "category": "무기",
+      "region": "조선",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "confidence": "high"
+    },
+    {
+      "term": "조총",
+      "category": "무기",
+      "region": "조선",
+      "available_from": 1592,
+      "note": "1589년(선조 22) 대마도주가 바친 실물 기록이 있고, 임진왜란 중 노획과 항왜를 통해 도입되어 1593년에 국산화되었다. 이후 300여 년간 조선군 주력 개인화기였다. 1702년 관아 군졸에게는 자연스럽다.",
+      "source": "우리역사넷 '조총과 홍이포'",
+      "confidence": "high"
+    },
+    {
+      "term": "화승총",
+      "category": "무기",
+      "region": "조선",
+      "available_from": 1592,
+      "note": "조총과 같은 물건을 가리키는 일반명이다. 전래 경위는 '조총' 항목과 같다.",
+      "source": "우리역사넷 '조총과 홍이포'",
+      "confidence": "high"
+    },
+    {
+      "term": "도포",
+      "category": "옷",
+      "region": "조선",
+      "available_from": 0,
+      "note": "조선 사대부 평상 외출복. 개화기 복제 개혁으로 폐지되었다.",
+      "confidence": "high"
+    },
+    {
+      "term": "갓",
+      "category": "옷",
+      "region": "조선",
+      "available_from": 0,
+      "note": "조선 성인 남성 관모.",
+      "confidence": "high"
+    },
+    {
+      "term": "두루마기",
+      "category": "옷",
+      "region": "조선",
+      "available_from": 0,
+      "usage_from": 1884,
+      "usage_note": "조선 후기에도 두루마기는 있었다. 다만 사대부는 그것을 밑받침 옷으로 입고 그 위에 중치막이나 도포를 걸쳤고, 겉옷으로 입은 것은 상민이었다. 사대부 겉옷·예복으로 자리잡은 것은 1884년 갑신 복제개혁과 1895년 을미개혁으로 도포가 폐지된 뒤다. 1702년 관아 장면에서 목사가 겉에 걸쳤다면 도포가 맞다.",
+      "note": "고구려 포에서 고려 백저포, 조선 직령포를 거쳐 조선 후기 두루마기로 이어진 것으로 본다.",
+      "source": "국립민속박물관 '두루마기' / 위키백과",
+      "confidence": "high"
+    },
+    {
+      "term": "내불당",
+      "category": "건물",
+      "region": "조선",
+      "available_from": null,
+      "absent_between": [
+        [
+          1433,
+          1448
+        ],
+        [
+          1504,
+          null
+        ]
+      ],
+      "absent_note": "세종 15년(1433) 1월 30일 문소전의 불당을 걷어 없애고 불상과 잡물을 흥천사로 옮기게 했다. 다시 세운 것은 세종 30년(1448) 7월 17일의 명이고, 신하들의 반대로 궁성 밖에 지어 그해 12월 5일 낙성했다. 그 사이 15년간 궁 안에 내불당은 없었다. 1504년(연산군 10) 도성 내 사찰 철거로 다시 사라졌다.",
+      "note": "조선 초기부터 궁 안에 있었으나 최초 설치 연도는 자료가 엇갈린다. 확실한 것은 1433년에 없어졌고 1448년에 다시 세워졌다는 것이다. 그래서 연대는 null, 공백만 적는다.",
+      "source": "조선왕조실록 세종 15년 1월 30일 · 세종 30년 7월 17일 / 불교저널 '세종의 내불당 폐지와 복원' / 불교신문 '내불당: 왕위를 걸고 세운 불당'",
+      "confidence": "high",
+      "note_confidence": "1433~1448년에 없었다는 판정은 확실하다. 다시 세운 자리가 궁 안(문소전 서북쪽)인지 궁성 백 보 밖인지는 자료마다 다르다.",
+      "verify": false
+    },
+    {
+      "term": "나일론",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1939,
+      "note": "1935년 듀폰에서 합성되어 1939년에 상용화되었다. 1908년에는 존재하지 않는다.",
+      "source": "Wikipedia 'Nylon'",
+      "confidence": "high"
+    },
+    {
+      "term": "볼펜",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1945,
+      "note": "1938년 비로가 특허를 냈고 1945년 이후 보급되었다. 1908년 필기구는 연필이나 펜촉과 잉크다.",
+      "source": "Wikipedia 'Ballpoint pen'",
+      "confidence": "high"
+    },
+    {
+      "term": "페니실린",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1942,
+      "note": "1928년 플레밍이 발견했고 임상 사용은 1942년부터다. 1908년에는 없다.",
+      "source": "Wikipedia 'Penicillin'",
+      "confidence": "high"
+    },
+    {
+      "term": "라디오",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1920,
+      "note": "무선전신은 1900년대에 있었으나 소리를 듣는 방송 수신기는 1920년대부터다. 1908년 시베리아 교역소에 있을 수 없다.",
+      "source": "Wikipedia 'Radio broadcasting'",
+      "confidence": "high"
+    },
+    {
+      "term": "지퍼",
+      "category": "옷",
+      "region": "러시아",
+      "available_from": 1913,
+      "note": "1913년 선드백의 특허 이후 보급되었다. 1908년 옷은 단추나 끈으로 채운다.",
+      "source": "Wikipedia 'Zipper'",
+      "confidence": "high"
+    },
+    {
+      "term": "손목시계",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1880,
+      "usage_from": 1914,
+      "usage_note": "1908년에 손목시계는 주로 여성 장신구였다. 남성이 일상으로 찬 것은 1차 대전 참호 사용 이후다. 1908년 시베리아 교역소의 남성이라면 회중시계가 자연스럽다.",
+      "note": "손목시계 자체는 19세기 후반에 있었다.",
+      "source": "Wikipedia 'Watch'",
+      "confidence": "high"
+    },
+    {
+      "term": "성냥",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1830,
+      "note": "유럽에서는 1830년대에 보급되었다. 1908년 시베리아에서는 문제가 없다.",
+      "source": "Wikipedia 'Match'",
+      "confidence": "high"
+    },
+    {
+      "term": "사진",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1839,
+      "note": "1839년 다게레오타이프 공표 이후. 1908년에는 문제가 없다.",
+      "source": "Wikipedia 'History of photography'",
+      "confidence": "high"
+    },
+    {
+      "term": "커피",
+      "category": "음식",
+      "region": "러시아",
+      "available_from": 1700,
+      "note": "러시아에는 18세기 초 표트르 대제 때 들어왔다. 1908년에는 문제가 없다.",
+      "source": "Wikipedia 'Coffee in Russia'",
+      "confidence": "medium"
+    },
+    {
+      "term": "기차",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1904,
+      "note": "시베리아 횡단철도가 1904년에 이어졌다. 1908년에는 간신히 문제가 없다.",
+      "source": "Wikipedia 'Trans-Siberian Railway'",
+      "confidence": "high"
+    },
+    {
+      "term": "소총",
+      "category": "무기",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "1908년 러시아 제정기 소총은 모신나강이다.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "등잔",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "재래 조명 기구.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "순록",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "에벤키족의 생활 기반이다.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "모포",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "천막",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "에벤키족 천막(추움).",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "창고",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "시대 제약 없음.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "샴페인",
+      "category": "음식",
+      "region": "러시아",
+      "available_from": 1700,
+      "note": "러시아 귀족층은 18세기부터 마셨다. 1911년 비유로 쓰는 것은 문제가 없다.",
+      "source": "일반",
+      "confidence": "medium"
+    },
+    {
+      "term": "안경",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1700,
+      "note": "러시아에서는 18세기부터 쓰였다. 1911년 측량 기사가 쓰는 것은 자연스럽다.",
+      "source": "일반",
+      "confidence": "medium"
+    },
+    {
+      "term": "만년필",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1884,
+      "note": "1884년 워터맨 특허 이후 보급되었다. 1911년에는 문제가 없다. 다만 영하에서 잉크가 얼지 않는지는 별개 문제다.",
+      "source": "Wikipedia 'Fountain pen'",
+      "confidence": "high"
+    },
+    {
+      "term": "수첩",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "시대 제약 없음.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "베르스타",
+      "category": "일",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "러시아 제정기 거리 단위. 1924년 미터법 전환으로 폐지되었다. 1911년에는 정확한 용법이다.",
+      "source": "Wikipedia 'Verst'",
+      "confidence": "high"
+    },
+    {
+      "term": "썰매",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "시베리아 재래 운송 수단.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "우표",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1858,
+      "note": "러시아 제국 우표는 1858년부터다. 10코페이카 액면도 존재했다.",
+      "source": "Wikipedia 'Postage stamps of Russia'",
+      "confidence": "medium"
+    },
+    {
+      "term": "맥주",
+      "category": "음식",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "러시아에서 맥주 자체는 오래되었다. 1911년 예니세이스크 오지에서 '미국산' 수입 맥주를 마셨다는 것은 연대 문제가 아니라 교역 경로 문제다.",
+      "source": "일반",
+      "confidence": "medium"
+    },
+    {
+      "term": "십자가",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "정교회 신자의 소지품.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "증기기관차",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 1837,
+      "note": "러시아 최초 철도는 1837년이다. 1911년에는 문제가 없다.",
+      "source": "Wikipedia 'Rail transport in Russia'",
+      "confidence": "high"
+    },
+    {
+      "term": "통나무집",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "시베리아 재래 주거.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "굴뚝",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "재래 기물.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "까치",
+      "category": "물건",
+      "region": "러시아",
+      "available_from": 0,
+      "note": "시베리아에 서식한다.",
+      "source": "일반",
+      "confidence": "high"
+    },
+    {
+      "term": "과학아카데미",
+      "category": "일",
+      "region": "러시아",
+      "available_from": 1724,
+      "note": "제국 과학아카데미는 1724년 설립되었다. 1911년에는 문제가 없다.",
+      "source": "Wikipedia 'Russian Academy of Sciences'",
+      "confidence": "high"
+    },
+    {
+      "term": "부랴트인",
+      "category": "사람",
+      "region": "러시아",
+      "available_from": 0,
+      "places_absent": [
+        "예니세이스크",
+        "퉁구스카"
+      ],
+      "place_note": "이 지역 토착민은 에벤키족이다. 부랴트인은 바이칼 쪽이다.",
+      "note": "부랴트인은 바이칼호 주변과 자바이칼에 산다. 예니세이스크 현 퉁구스카 상류의 토착민은 에벤키족이다. 연대 문제가 아니라 장소 문제다.",
+      "source": "Wikipedia 'Buryats' / 'Evenks'",
+      "confidence": "high"
+    },
+    {
+      "term": "철도역",
+      "category": "가구",
+      "region": "러시아",
+      "available_from": 1904,
+      "places_absent": [
+        "예니세이스크",
+        "퉁구스카"
+      ],
+      "place_note": "가장 가까운 철도는 크라스노야르스크 쪽으로 수백 km 남쪽이다.",
+      "note": "시베리아 횡단철도는 크라스노야르스크를 지나며, 예니세이스크와 퉁구스카 상류에서 수백 킬로미터 남쪽이다. 숲에서 철도역 연기가 보이기는 어렵다.",
+      "source": "Wikipedia 'Trans-Siberian Railway'",
+      "confidence": "medium"
+    },
+    {
+      "term": "성냥",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 1826,
+      "note": "마찰 성냥은 1826년 영국의 존 워커가 만들었고 미국에 퍼진 것은 1830년대다. 1776년 필라델피아의 점화 도구는 부싯돌과 부시통이다.",
+      "source": "Wikipedia 'Match'",
+      "confidence": "high",
+      "aliases": [
+        "match",
+        "matchstick",
+        "friction match"
+      ]
+    },
+    {
+      "term": "사진",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 1839,
+      "note": "다게레오타입이 1839년 파리에서 공개되었고 미국의 첫 촬영도 같은 해다. 1776년 벽에 걸린 초상은 그림이다.",
+      "source": "Wikipedia 'History of photography'",
+      "confidence": "high",
+      "aliases": [
+        "photograph",
+        "photo"
+      ]
+    },
+    {
+      "term": "성조기",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 1777,
+      "note": "대륙회의가 별과 줄무늬 기를 제정한 것은 1777년 6월 14일이다. 1776년 7월에 든 기는 대연합기(Grand Union Flag)다. 열한 달 차이다.",
+      "source": "Wikipedia 'Flag of the United States'",
+      "confidence": "high"
+    },
+    {
+      "term": "리볼버",
+      "category": "무기",
+      "region": "미국",
+      "available_from": 1836,
+      "note": "새뮤얼 콜트의 특허가 1836년이다. 1776년 장교의 허리에 있을 것은 플린트록 단발 권총이다.",
+      "source": "Wikipedia 'Colt Paterson'",
+      "confidence": "high",
+      "aliases": [
+        "revolver"
+      ]
+    },
+    {
+      "term": "통조림",
+      "category": "음식",
+      "region": "미국",
+      "available_from": 1810,
+      "note": "주석관 특허는 1810년 피터 듀랜드다. 1809년 니콜라 아페르의 병조림이 먼저지만 그것도 1776년보다 뒤다.",
+      "source": "Wikipedia 'Canning'",
+      "confidence": "high",
+      "aliases": [
+        "tinned food",
+        "canned food"
+      ]
+    },
+    {
+      "term": "부싯돌",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "당대의 점화 도구다. 부시통과 함께 썼다.",
+      "source": "Wikipedia 'Fire striker'",
+      "confidence": "high"
+    },
+    {
+      "term": "양초",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "식민지 미국의 일상 조명이다. 향유고래 기름 양초는 값이 비쌌다.",
+      "source": "Wikipedia 'Candle'",
+      "confidence": "high"
+    },
+    {
+      "term": "고래기름",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "식민지 미국 등잔 기름이다. 1750년대부터 향유고래 기름이 주요 상품이었다.",
+      "source": "Wikipedia 'Whale oil'",
+      "confidence": "high"
+    },
+    {
+      "term": "머스킷",
+      "category": "무기",
+      "region": "미국",
+      "available_from": 0,
+      "note": "브라운 베스를 비롯한 수발총이 당대의 보병 총이다.",
+      "source": "Wikipedia 'Musket'",
+      "confidence": "high"
+    },
+    {
+      "term": "사냥총",
+      "category": "무기",
+      "region": "미국",
+      "available_from": 0,
+      "note": "민병대의 절반이 군용 총 대신 쓰던 것이다.",
+      "source": "Wikipedia 'Pennsylvania rifle'",
+      "confidence": "high"
+    },
+    {
+      "term": "삼각모",
+      "category": "옷",
+      "region": "미국",
+      "available_from": 0,
+      "note": "17세기 말부터 18세기 내내 썼다.",
+      "source": "Wikipedia 'Tricorne'",
+      "confidence": "high"
+    },
+    {
+      "term": "당밀",
+      "category": "음식",
+      "region": "미국",
+      "available_from": 0,
+      "note": "서인도 당밀은 식민지 교역의 중심 물자였다. 1733년 당밀법의 그 당밀이다.",
+      "source": "Wikipedia 'Molasses Act'",
+      "confidence": "high"
+    },
+    {
+      "term": "종이",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "넝마로 뜬 종이다. 목재 펄프 종이는 19세기 중반이다.",
+      "source": "Wikipedia 'Paper'",
+      "confidence": "high"
+    },
+    {
+      "term": "활자",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "납 활자 조판이 당대의 인쇄다.",
+      "source": "Wikipedia 'Movable type'",
+      "confidence": "high"
+    },
+    {
+      "term": "잉크",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "검댕과 기름으로 만든 인쇄 잉크다.",
+      "source": "Wikipedia 'Printing ink'",
+      "confidence": "high"
+    },
+    {
+      "term": "등잔",
+      "category": "물건",
+      "region": "미국",
+      "available_from": 0,
+      "note": "기름 등잔이다.",
+      "source": "Wikipedia 'Oil lamp'",
+      "confidence": "high"
+    },
+    {
+      "term": "인쇄소",
+      "category": "일",
+      "region": "미국",
+      "available_from": 0,
+      "note": "필라델피아는 당대 식민지 인쇄의 중심이었다.",
+      "source": "Wikipedia 'Printing press'",
+      "confidence": "high"
+    },
+    {
+      "term": "민병대",
+      "category": "일",
+      "region": "미국",
+      "available_from": 0,
+      "note": "각 주 민병대가 대륙군의 바탕이다.",
+      "source": "Wikipedia 'Militia (United States)'",
+      "confidence": "high"
+    },
+    {
+      "term": "대륙회의",
+      "category": "일",
+      "region": "미국",
+      "available_from": 1774,
+      "note": "제1차 대륙회의가 1774년 9월 필라델피아에서 열렸다.",
+      "source": "Wikipedia 'Continental Congress'",
+      "confidence": "high"
+    },
+    {
+      "term": "독립선언서",
+      "category": "일",
+      "region": "미국",
+      "available_from": 1776,
+      "note": "1776년 7월 4일 채택되고 7월 5일 던랩 인쇄본이 각 주로 배포됐다. 이 장면이 바로 그 인쇄다.",
+      "source": "Wikipedia 'United States Declaration of Independence'",
+      "confidence": "high"
+    },
+    {
+      "term": "페니실린",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1928,
+      "usage_from": 1942,
+      "usage_note": "발견 1928년, 대량 생산과 임상 사용 1942년.",
+      "note": "플레밍의 발견이 1928년, 치료제로 쓰인 것은 1942년이다. 1916년 서부전선의 감염 치료는 석탄산과 요오드, 그리고 절단이었다.",
+      "source": "Wikipedia 'Penicillin'",
+      "confidence": "high",
+      "aliases": [
+        "penicillin"
+      ]
+    },
+    {
+      "term": "볼펜",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1938,
+      "note": "라슬로 비로의 특허가 1938년이고 보급은 1943년 이후다. 1888년 존 라우드의 특허가 있으나 종이에 쓸 수 없는 물건이었다.",
+      "source": "Wikipedia 'Ballpoint pen'",
+      "confidence": "high",
+      "aliases": [
+        "ballpoint pen",
+        "ballpoint",
+        "biro"
+      ]
+    },
+    {
+      "term": "나일론",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1935,
+      "note": "듀폰의 캐러더스가 1935년에 만들었다. 나일론 봉합사는 1940년대다. 1916년의 봉합사는 비단이나 장선(catgut)이다.",
+      "source": "Wikipedia 'Nylon'",
+      "confidence": "high",
+      "aliases": [
+        "nylon"
+      ]
+    },
+    {
+      "term": "무전기",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1900,
+      "usage_from": 1940,
+      "usage_note": "들고 다니며 음성으로 주고받는 무전기는 1940년 전후다. 1916년 구호소에 소식을 전하는 것은 야전 유선 전화와 전령이다. 물건이 아예 없었다기보다 이 쓰임새가 없었다.",
+      "note": "무선전신 자체는 1900년 전후로 군에서 썼다. 1916년 서부전선에도 스파크 송신기와 포병 관측기 무선이 있었다.",
+      "source": "Wikipedia 'Walkie-talkie' / 'Military communications in WWI'",
+      "confidence": "high",
+      "aliases": [
+        "wireless set",
+        "radio set"
+      ]
+    },
+    {
+      "term": "탱크",
+      "category": "무기",
+      "region": "유럽",
+      "available_from": 1916,
+      "note": "1916년 9월 15일 솜 전투 플레르-쿠르슬레트에서 처음 투입됐다. 1916년 가을 솜이면 맞다. 그보다 앞서면 틀린다.",
+      "source": "Wikipedia 'Battle of Flers–Courcelette'",
+      "confidence": "high",
+      "aliases": [
+        "tank"
+      ]
+    },
+    {
+      "term": "수혈",
+      "category": "일",
+      "region": "유럽",
+      "available_from": 1914,
+      "usage_from": 1917,
+      "usage_note": "저장혈 수혈이 전선에 퍼진 것은 1917년 O. H. 로버트슨 이후다. 1916년이면 있을 수 있으나 흔한 처치는 아니었다.",
+      "disputed": true,
+      "note": "구연산염 항응고가 1914~15년에 나왔고 1916년 솜에서 캐나다 군의관 L. B. 로버트슨이 썼다는 기록이 있다.",
+      "source": "Wikipedia 'Blood transfusion'",
+      "confidence": "medium"
+    },
+    {
+      "term": "구연산염",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1914,
+      "note": "위스탱과 아고테가 1914년, 루이손이 1915년에 구연산염 항응고를 발표했다.",
+      "source": "Wikipedia 'Blood transfusion'",
+      "confidence": "medium"
+    },
+    {
+      "term": "참호",
+      "category": "일",
+      "region": "유럽",
+      "available_from": 0,
+      "note": "1914년 말부터 서부전선 전체가 참호선이다.",
+      "source": "Wikipedia 'Trench warfare'",
+      "confidence": "high"
+    },
+    {
+      "term": "교통호",
+      "category": "일",
+      "region": "유럽",
+      "available_from": 0,
+      "note": "전선과 후방을 잇는 통로다.",
+      "source": "Wikipedia 'Communication trench'",
+      "confidence": "high"
+    },
+    {
+      "term": "철조망",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1874,
+      "note": "글리든 특허가 1874년이다. 참호 앞 철조망은 서부전선의 기본 설비다.",
+      "source": "Wikipedia 'Barbed wire'",
+      "confidence": "high",
+      "aliases": [
+        "barbed wire"
+      ]
+    },
+    {
+      "term": "방독면",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1915,
+      "note": "1915년 4월 2차 이프르 가스 공격 이후 빠르게 보급됐다. 1916년이면 당연히 있다.",
+      "source": "Wikipedia 'Gas mask'",
+      "confidence": "high"
+    },
+    {
+      "term": "독가스",
+      "category": "무기",
+      "region": "유럽",
+      "available_from": 1915,
+      "note": "1915년 4월 2차 이프르에서 염소 가스가 처음 대규모로 쓰였다.",
+      "source": "Wikipedia 'Chemical weapons in World War I'",
+      "confidence": "high"
+    },
+    {
+      "term": "박격포",
+      "category": "무기",
+      "region": "유럽",
+      "available_from": 0,
+      "note": "박격포 자체는 훨씬 오래됐고, 참호전용 스토크스 박격포가 1915년에 나왔다. 1916년 서부전선이면 맞다.",
+      "source": "Wikipedia 'Stokes mortar'",
+      "confidence": "high"
+    },
+    {
+      "term": "기관총",
+      "category": "무기",
+      "region": "유럽",
+      "available_from": 1884,
+      "note": "맥심 기관총이 1884년이다.",
+      "source": "Wikipedia 'Maxim gun'",
+      "confidence": "high",
+      "aliases": [
+        "machine gun"
+      ]
+    },
+    {
+      "term": "비행기",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1903,
+      "note": "1903년 라이트 형제. 1916년이면 정찰과 공중전에 쓰였다.",
+      "source": "Wikipedia 'Aviation in World War I'",
+      "confidence": "high",
+      "aliases": [
+        "aeroplane",
+        "airplane"
+      ]
+    },
+    {
+      "term": "모르핀",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1804,
+      "note": "제르튀르너가 1804년에 분리했고 1853년 피하주사기 이후 전장에서 널리 썼다.",
+      "source": "Wikipedia 'Morphine'",
+      "confidence": "high",
+      "aliases": [
+        "morphine"
+      ]
+    },
+    {
+      "term": "손목시계",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 1880,
+      "note": "군용 손목시계는 1880년대부터 있었고 1914~18년에 '참호 시계'로 퍼졌다. 1916년 들것병이 차고 있는 것은 맞다.",
+      "source": "Wikipedia 'History of watches'",
+      "confidence": "high",
+      "aliases": [
+        "wristwatch",
+        "wrist watch"
+      ]
+    },
+    {
+      "term": "들것",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 0,
+      "note": "들것병(brancardier)은 당대 프랑스군 편제다.",
+      "source": "Wikipedia 'Stretcher'",
+      "confidence": "high"
+    },
+    {
+      "term": "지혈대",
+      "category": "물건",
+      "region": "유럽",
+      "available_from": 0,
+      "note": "지혈대는 훨씬 오래됐다.",
+      "source": "Wikipedia 'Tourniquet'",
+      "confidence": "high"
+    },
+    {
+      "term": "기계시계",
+      "category": "물건",
+      "region": "유럽",
+      "aliases": [
+        "clock",
+        "striking clock",
+        "chime"
+      ],
+      "available_from": 1300,
+      "note": "시각을 종으로 '치는' 기계식 시계는 유럽에서 13세기 말~14세기에 나타난다. 밀라노의 공공 타종시계가 1335년이다. 고대 로마는 해시계와 물시계(클렙시드라)를 썼고, 물시계는 시각을 치지 않는다. 셰익스피어가 『줄리어스 시저』 2막 1장에서 기원전 44년 로마에 종을 치는 시계를 넣은 것은 영문학에서 가장 자주 인용되는 시대착오다.",
+      "source": "Shakespeare Navigators (EWU) JC 2.1 주석 / mental floss 'Shakespeare anachronisms'",
+      "confidence": "high",
+      "note_confidence": "로마에 타종시계가 없었다는 판정은 확실하다. 최초 기계시계의 정확한 연도는 자료마다 13세기 말에서 14세기 초로 갈린다."
+    },
+    {
+      "term": "대포",
+      "category": "무기",
+      "region": "유럽",
+      "aliases": [
+        "cannon",
+        "artillery",
+        "ordnance"
+      ],
+      "available_from": 1324,
+      "note": "화약 대포의 유럽 최초 기록은 1326년 피렌체 법령(놋쇠 대포와 철환 제작 지시)이고, 1324년 메츠 사용설이 그보다 이르다. 영국은 1327년 스코틀랜드 전역에서 썼다. 셰익스피어의 『존 왕』 2막 1장(앙제 공방, 1202년 무렵)에 대포가 나오는 것은 백 년 이상 이르다.",
+      "source": "Florence ordinances 1326 / Walter de Milemete 1326-27 (Oxford Cabinet) / Medieval cannon (Wikipedia)",
+      "confidence": "high",
+      "note_confidence": "1202년에 없었다는 판정은 확실하다. 1324 대 1326 중 이른 쪽을 썼다 — 자료가 엇갈릴 때 가장 이른 연대를 쓴다는 규칙에 따른다."
+    },
+    {
+      "term": "흥천사",
+      "category": "건물",
+      "region": "조선",
+      "available_from": 1396,
+      "note": "태조가 신덕왕후 강씨의 정릉을 지키고 명복을 빌도록 세운 원찰이다. 창건 당시 170여 칸에 이르렀다. 1433년 내불당을 헐었을 때 그 불상과 잡물을 옮겨 간 곳이 바로 이 절이므로, 1441년 한양에 있었던 것은 확실하다.",
+      "source": "한국민족문화대백과사전 '흥천사' / 태조실록 (1397년 1월 정릉 조성) / 나무위키 '흥천사' 종합",
+      "confidence": "medium",
+      "note_confidence": "1441년에 있었다는 판정은 확실하다. 창건 연도는 1396년(태조 5)과 1397년(태조 6)으로 자료가 갈려 이른 쪽을 썼다."
+    },
+    {
+      "term": "자선당",
+      "category": "건물",
+      "region": "조선",
+      "available_from": 1427,
+      "absent_between": [
+        [
+          1592,
+          1866
+        ]
+      ],
+      "absent_note": "임진왜란(1592)으로 경복궁이 불탄 뒤 경복궁은 중건될 때까지 폐허로 남았고, 조선의 제1궁은 창덕궁이었다. 중건은 1865년(고종 2)에 시작해 1868년에 끝났으며, 1867년 11월 16일에 이미 근정전에서 하례를 받은 기록이 있어 공백의 끝은 이른 쪽으로 잡았다.",
+      "note": "1427년(세종 9) 경복궁 정전 동쪽에 세자궁으로 지었다. 궁궐 안에 동궁을 따로 둔 첫 사례다. 그해 8월에 영건을 시작해 9월에는 임금이 경복궁으로 돌아왔다.",
+      "source": "세종실록 9년 8월 / 한국민족문화대백과사전 '동궁' / 서울역사편찬원 '경복궁 중건'",
+      "confidence": "high",
+      "note_confidence": "1427년 건립과 1592년 소실은 확실하다. 중건 완공은 1867년과 1868년으로 자료가 갈린다. 일제강점기에 헐려 나갔고 지금 건물은 1999년 복원이지만, 그 두 번째 공백의 연도는 아직 확인하지 않아 적지 않았다."
+    },
+    {
+      "term": "박석",
+      "category": "물건",
+      "region": "조선",
+      "available_from": 0,
+      "note": "궁궐 마당에 깔던 얇고 넓은 바닥돌이다. 들여온 문물이 아니라 조선의 재래 기물이므로 연대가 없다. 근정전 조정의 박석은 강화 석모도에서 났다.",
+      "source": "경복궁관리소 (근정전 박석 산지) / 서울시 '경복궁에 숨어 있는 보물 이야기'",
+      "confidence": "medium"
+    },
+    {
+      "term": "카피톨리움",
+      "category": "건물",
+      "region": "유럽",
+      "aliases": [
+        "Capitol",
+        "Capitoline",
+        "Capitolium"
+      ],
+      "available_from": -509,
+      "note": "카피톨리노 언덕의 유피테르 옵티무스 막시무스 신전. 타르퀴니우스 프리스쿠스가 짓기 시작해 마지막 왕 타르퀴니우스 수페르부스가 마쳤고, 공화정 첫해인 기원전 509년 9월 13일에 봉헌되었다(리비우스). 기원전 44년 로마에 당연히 있었다.",
+      "source": "Livy / Capitoline Museums 'The Temple of Capitoline Jupiter' / Wikipedia 'Temple of Jupiter Optimus Maximus'",
+      "confidence": "medium",
+      "note_confidence": "기원전 44년에 있었다는 판정은 확실하다. 봉헌 연도는 기원전 509년이 통설이고 플리니우스를 근거로 506년을 드는 학자도 있어 이른 쪽을 썼다."
+    },
+    {
+      "term": "복점관",
+      "category": "일",
+      "region": "유럽",
+      "aliases": [
+        "augur",
+        "augurer",
+        "augury",
+        "auspices"
+      ],
+      "available_from": -753,
+      "note": "새의 움직임으로 신의 뜻을 묻던 로마의 복점관단. 로물루스가 세웠다고 전하는 왕정기의 제도이며 처음에는 세 명, 카이사르 때는 열여섯 명이었다 — 카이사르가 이집트에서 돌아온 뒤 한 자리를 늘렸다. 4세기 말까지 존속한 것이 확인된다.",
+      "source": "Britannica 'augur' / Wikipedia 'Augur'",
+      "confidence": "medium",
+      "note_confidence": "기원전 44년 로마에 복점관이 있었다는 판정은 확실하다. 적어 둔 연도는 로마 건국 전승(기원전 753년)일 뿐 제도의 실제 기원 연도는 알 수 없다."
+    },
+    {
+      "term": "투석기",
+      "category": "무기",
+      "region": "유럽",
+      "aliases": [
+        "mangonel"
+      ],
+      "available_from": 586,
+      "note": "사람이 줄을 당겨 쏘는 견인식 투석기다. 중국에서 나와 서쪽으로 전해졌다는 것이 통설이고, 유럽 쪽 최초 기록은 586년 무렵의 테살로니키 공성이다. 12~13세기 공성의 주력이었고 그 뒤 평형추 투석기로 바뀐다. 1202년 앙제 공방에 맞는 무기다.",
+      "source": "McCotter, 'Byzantines, Avars and the Introduction of the Trebuchet' (De Re Militari, 2003) / Wikipedia 'Mangonel'",
+      "confidence": "medium",
+      "note_confidence": "1202년에 있었다는 판정은 확실하다. 테살로니키 공성 연도는 586년과 597년으로 갈리고 전래 경로(아바르인이 옮겼는지, 비잔티움이 먼저 알았는지)도 학설이 갈려 이른 쪽을 썼다."
+    }
+  ],
+  "people": [
+    {
+      "term": "이형상",
+      "region": "조선",
+      "born": 1653,
+      "died": 1733,
+      "places": [
+        {
+          "place": "제주",
+          "from": 1702,
+          "until": 1703
+        }
+      ],
+      "note": "1702년 제주목사로 부임해 탐라순력도를 남겼다. 이 장면에 가장 잘 맞는 인물이다.",
+      "source": "한국민족문화대백과사전 '이형상'",
+      "confidence": "high"
+    },
+    {
+      "term": "김만덕",
+      "region": "조선",
+      "born": 1739,
+      "died": 1812,
+      "places": [
+        {
+          "place": "제주",
+          "from": 1739,
+          "until": 1812
+        }
+      ],
+      "note": "제주 출신 거상이지만 1739년생이다. 1702년에는 태어나지 않았다.",
+      "source": "한국민족문화대백과사전 '김만덕'",
+      "confidence": "high"
+    },
+    {
+      "term": "정약용",
+      "region": "조선",
+      "born": 1762,
+      "died": 1836,
+      "note": "1762년생. 1702년에는 태어나지 않았다.",
+      "source": "한국민족문화대백과사전 '정약용'",
+      "confidence": "high"
+    },
+    {
+      "term": "이익",
+      "region": "조선",
+      "born": 1681,
+      "died": 1763,
+      "note": "1702년에는 생존했으나 21세였고 제주와의 연고는 확인되지 않는다.",
+      "source": "한국민족문화대백과사전 '이익'",
+      "confidence": "high"
+    },
+    {
+      "term": "김정희",
+      "region": "조선",
+      "born": 1786,
+      "died": 1856,
+      "note": "1786년생. 제주 유배는 1840년부터다.",
+      "source": "한국민족문화대백과사전 '김정희'",
+      "confidence": "high"
+    },
+    {
+      "term": "김구",
+      "region": "조선",
+      "born": 1876,
+      "died": 1949,
+      "note": "근대 인물이다. 위키데이터에는 같은 이름의 고려·현대 인물이 함께 있어 이름만으로는 특정할 수 없다.",
+      "source": "한국민족문화대백과사전 '김구'",
+      "confidence": "high"
+    },
+    {
+      "term": "핸콕",
+      "region": "미국",
+      "born": 1737,
+      "died": 1793,
+      "places": [
+        {
+          "place": "필라델피아",
+          "from": 1775,
+          "until": 1777
+        }
+      ],
+      "note": "존 핸콕. 1775~1777년 대륙회의 의장으로 필라델피아에 있었고 1776년 독립선언서에 가장 먼저 서명했다.",
+      "source": "Wikipedia 'John Hancock'",
+      "confidence": "high"
+    },
+    {
+      "term": "성삼문",
+      "region": "조선",
+      "born": 1418,
+      "died": 1456,
+      "places": [
+        {
+          "place": "경복궁",
+          "from": 1441,
+          "until": 1456
+        }
+      ],
+      "note": "집현전 학사. 1447년 문과 중시에 다시 급제했고, 18세에 생원시에 합격한 뒤 24세에 집현전 학사로 뽑혔다고 전한다 — 1418년생이니 1441년이다. 1456년 단종 복위를 꾀하다 죽은 사육신의 한 사람이다. 『단종애사』가 1441년 경회루에 그를 세운 것은 맞다.",
+      "source": "한국민족문화대백과사전 '성삼문'",
+      "confidence": "medium"
+    },
+    {
+      "term": "신숙주",
+      "region": "조선",
+      "born": 1417,
+      "died": 1475,
+      "places": [
+        {
+          "place": "경복궁",
+          "from": 1439,
+          "until": 1475
+        }
+      ],
+      "note": "집현전 8학사의 한 사람. 22세에 생원진사시, 23세에 문과에 급제했으니 1439년부터 집현전에 있었다. 1441년 경복궁에서 세종을 모신 학사로 그를 적은 것은 맞다.",
+      "source": "한국민족문화대백과사전 '신숙주' / 서울대 규장각 이숙인",
+      "confidence": "high"
+    }
+  ]
+}

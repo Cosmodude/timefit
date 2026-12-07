@@ -1,0 +1,18 @@
+{
+  "_comment": "셰익스피어 『줄리어스 시저』 2막 1장 (MIT Shakespeare). 기원전 44년 로마, 브루투스의 과수원. 심은 오류가 아니라 작가가 낸 오류를 센다. 종을 치는 기계식 시계는 유럽에서 13세기 말~14세기에 나타나며, 고대 로마는 해시계와 물시계를 썼고 물시계는 시각을 치지 않는다. 'Clock strikes' 지시문과 clock 두 번이 그래서 오류다. 영문학에서 가장 자주 인용되는 시대착오이고, 셰익스피어가 일부러 넣었다는 해석(Burckhardt)도 있다 — 의도와 무관하게 연대는 틀렸고, 도구는 연대만 본다. 해는 음수로 적는다(기원전).",
+  "must_flag": {
+    "기계시계": "그때 없다"
+  },
+  "must_be_silent": [
+    "Cicero",
+    "Caesar",
+    "Mark Antony",
+    "Capitol",
+    "spirit",
+    "sword",
+    "gods",
+    "hounds",
+    "augurers",
+    "servants"
+  ]
+}

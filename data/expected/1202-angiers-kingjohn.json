@@ -1,0 +1,18 @@
+{
+  "_comment": "셰익스피어 『존 왕』 2막 1장 (MIT Shakespeare). 앙제 성 앞, 1202년 무렵. 존 왕의 재위는 1199~1216년이다. 화약 대포의 유럽 최초 기록은 1326년 피렌체 법령이고 1324년 메츠 사용설이 더 이르다. 영국은 1327년에 썼다. 'The cannons have their bowels full of wrath' 와 'bullets wrapp'd in fire' 는 그래서 백 년 이상 이르다.",
+  "must_flag": {
+    "대포": "그때 없다"
+  },
+  "must_be_silent": [
+    "walls",
+    "trumpet",
+    "gates",
+    "siege",
+    "stones",
+    "lime",
+    "citizens",
+    "flags",
+    "town",
+    "king"
+  ]
+}

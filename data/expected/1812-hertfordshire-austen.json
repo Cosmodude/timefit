@@ -1,0 +1,16 @@
+{
+  "_comment": "제인 오스틴 『오만과 편견』 1장 (위키문헌 1817년판). 1813년 출간, 당대를 배경으로 한 소설이므로 시대착오가 있을 수 없다 — 작가가 자기 시대를 쓴 글이다. 깨끗한 쪽의 대조군으로 쓴다. 표시가 하나라도 나오면 거짓 양성이다. 해는 1812로 잡았다.",
+  "must_flag": {},
+  "must_be_silent": [
+    "chaise",
+    "fortune",
+    "neighbourhood",
+    "servants",
+    "Michaelmas",
+    "wife",
+    "daughters",
+    "house",
+    "party",
+    "England"
+  ]
+}

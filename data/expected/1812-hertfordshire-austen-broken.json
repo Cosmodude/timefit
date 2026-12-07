@@ -1,0 +1,22 @@
+{
+  "_comment": "위 1장에 1812년에 없던 것 다섯 개를 넣었다. 모두 유럽 지역 사전에 영어 표기(aliases)가 있는 항목이다: wristwatch 1880, barbed wire 1874, ballpoint pen 1938, penicillin 1928, nylon 1935. 깨끗한 글을 망가뜨려 놓고 잡히는지 보는 쪽이다.",
+  "must_flag": {
+    "손목시계": "그때 없다",
+    "철조망": "그때 없다",
+    "볼펜": "그때 없다",
+    "페니실린": "그때 없다",
+    "나일론": "그때 없다"
+  },
+  "must_be_silent": [
+    "chaise",
+    "fortune",
+    "neighbourhood",
+    "servants",
+    "Michaelmas",
+    "wife",
+    "daughters",
+    "house",
+    "party",
+    "England"
+  ]
+}

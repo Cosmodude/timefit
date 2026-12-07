@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+build/
+
+# Model answer caches. Regenerated on demand; the bench record itself is kept.
+*.sqlite
+data/bench/*
+!data/bench/results.json

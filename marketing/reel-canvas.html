@@ -467,12 +467,16 @@ function pickMime() {
   return "";
 }
 
-async function run() {
+async function fontsReady() {
   try { await document.fonts.ready; } catch {}
   // Warm the faces so the first frames are not drawn in a fallback.
   for (const f of ['400 37px "Noto Serif KR"', '700 30px "Noto Sans KR"']) {
     try { await document.fonts.load(f, "가"); } catch {}
   }
+}
+
+async function run() {
+  await fontsReady();
   frameAt(0);
 
   const mime = pickMime();
@@ -518,7 +522,13 @@ async function run() {
 }
 
 window.startReel = run;
-run();
+
+// marketing/record-gif.cjs draws the README's animated still from the same
+// timeline. ?gif=1 keeps run() from recording a video underneath it.
+window.reelFrameAt = frameAt;
+window.reelCanvas = cv;
+window.reelFontsReady = fontsReady;
+if (!location.search.includes("gif")) run();
 </script>
 </body>
 </html>

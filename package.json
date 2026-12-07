@@ -23,6 +23,7 @@
     "test:budget": "node --disable-warning=ExperimentalWarning scripts/test-budget.mjs",
     "bench": "node --disable-warning=ExperimentalWarning scripts/bench.mjs",
     "reel": "electron marketing/record-reel.cjs",
+    "reel:gif": "electron marketing/record-gif.cjs",
     "test:gaps": "node --disable-warning=ExperimentalWarning scripts/test-gaps.mjs"
   },
   "dependencies": {

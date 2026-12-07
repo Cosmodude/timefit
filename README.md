@@ -4,9 +4,9 @@ Timefit reads a draft of historical fiction and underlines the words that could 
 
 A novelist writing a palace scene set in 1441 reaches for 고춧가루, and nobody catches it until the book is printed. Timefit catches it in the draft.
 
-[![Watch the demo](marketing/poster.png)](https://github.com/Cosmodude/timefit/releases/download/v0.1.0/timefit-demo.mp4)
+![The Timefit demo](marketing/timefit-demo.gif)
 
-**[▶ Watch the 57-second demo](https://github.com/Cosmodude/timefit/releases/download/v0.1.0/timefit-demo.mp4)** — every verdict, number and citation in it is real output, on real passages from 이광수, Shakespeare and Austen.
+The whole 57-second demo, looping. Every verdict, date, citation and number in it is real output — nothing is mocked up for the camera. The 1441 scene is 이광수's 『단종애사』 and the 1202 scene is Shakespeare's *King John*; the 1916 trench scene was written for this project. [Same thing as an mp4, at 1920×1080 →](https://github.com/Cosmodude/timefit/releases/download/v0.1.0/timefit-demo.mp4)
 
 *[한국어 개발 문서 →](README.ko.md)*
 
@@ -96,7 +96,7 @@ src/         React UI (editor, sidebar, i18n)
 server/      local HTTP API
 scripts/     CLI entry points, lexicon build, tests, benchmark
 data/        lexicon, scenes, expected results, fixtures
-marketing/   the demo reel — canvas renderer and the rendered video
+marketing/   the demo reel — canvas renderer, GIF encoder, rendered video
 ```
 
 Providers: Anthropic, OpenAI and Gemini directly; DeepSeek, GLM, Qwen, Kimi, Ling and Solar through OpenRouter.
@@ -105,9 +105,12 @@ Providers: Anthropic, OpenAI and Gemini directly; DeepSeek, GLM, Qwen, Kimi, Lin
 
 ```bash
 npm run reel             # redraws marketing/timefit-demo.mp4
+npm run reel:gif         # redraws marketing/timefit-demo.gif
 ```
 
-The reel is drawn frame by frame into a `<canvas>` and encoded by Chromium's `MediaRecorder` inside Electron — no ffmpeg, and no screen-recording permission, since nothing outside the window is captured. The window has to stay visible for the 57 seconds it runs; Chromium throttles timers in hidden windows.
+Both come from the same timeline in `marketing/reel-canvas.html`, drawn frame by frame into a `<canvas>`. The mp4 is encoded by Chromium's `MediaRecorder` inside Electron — no ffmpeg, and no screen-recording permission, since nothing outside the window is captured. The GIF goes through `marketing/gif.cjs`, a small encoder written for this repo: a 255-colour palette picked by popularity, each frame diffed against the last so only the box that moved is stored, then LZW. That is what gets 57 seconds of 720×405 into under a megabyte, which is what makes it playable on this page.
+
+Either way the window has to stay visible while it runs; Chromium throttles timers in hidden windows.
 
 ---
 

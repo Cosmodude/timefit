@@ -65,112 +65,6 @@
     ]
   },
   {
-    "find": "upstage/solar-mini-4-5",
-    "judge": "upstage/solar-mini-4-5",
-    "at": "2026-11-28T15:42:11.305Z",
-    "scenes": 6,
-    "scope": "all",
-    "holdout": true,
-    "missed": 2,
-    "wrong": 19,
-    "falsePos": 0,
-    "unlisted": 1,
-    "nullRate": 0,
-    "cost": 0.0060290280000000005,
-    "rows": [
-      {
-        "scene": "1702-jeju-gwana",
-        "missed": [],
-        "wrong": [
-          "회중시계: 그때 없다 기대 / ok 나옴 (회중시계)",
-          "김만덕: 그때 없다 기대 / ok 나옴 (김만덕)",
-          "정약용: 그때 없다 기대 / ok 나옴 (정약용)",
-          "두루마기: 모름 기대 / ok 나옴 (두루마기)",
-          "이형상: 적합 기대 / ok 나옴 (이형상)"
-        ],
-        "falsePos": [],
-        "unlisted": [],
-        "judged": 23,
-        "nulls": 0,
-        "cost": 0.00113584
-      },
-      {
-        "scene": "1911-yeniseisk",
-        "missed": [],
-        "wrong": [
-          "부랴트인: 모름 기대 / ok 나옴 (부랴트인)",
-          "철도역: 모름 기대 / ok 나옴 (철도역)"
-        ],
-        "falsePos": [],
-        "unlisted": [],
-        "judged": 21,
-        "nulls": 0,
-        "cost": 0.00117071
-      },
-      {
-        "scene": "1908-tunguska",
-        "missed": [],
-        "wrong": [
-          "나일론: 그때 없다 기대 / ok 나옴 (나일론 끈)",
-          "볼펜: 그때 없다 기대 / ok 나옴 (볼펜)",
-          "라디오: 그때 없다 기대 / ok 나옴 (라디오)",
-          "손목시계: 모름 기대 / ok 나옴 (손목시계)"
-        ],
-        "falsePos": [],
-        "unlisted": [
-          "시베리아 횡단철도(모름)"
-        ],
-        "judged": 10,
-        "nulls": 0,
-        "cost": 0.0008826980000000001
-      },
-      {
-        "scene": "1776-philadelphia",
-        "missed": [],
-        "wrong": [
-          "핸콕: 적합 기대 / ok 나옴 (핸콕)"
-        ],
-        "falsePos": [],
-        "unlisted": [],
-        "judged": 15,
-        "nulls": 0,
-        "cost": 0.00093345
-      },
-      {
-        "scene": "1916-somme",
-        "missed": [],
-        "wrong": [
-          "무전기: 모름 기대 / 그때 없다 나옴 (무전기)",
-          "수혈: 모름 기대 / ok 나옴 (수혈)"
-        ],
-        "falsePos": [],
-        "unlisted": [],
-        "judged": 23,
-        "nulls": 0,
-        "cost": 0.0012639900000000002
-      },
-      {
-        "scene": "1911-yeniseisk-mutated",
-        "missed": [
-          "부랴트인",
-          "철도역"
-        ],
-        "wrong": [
-          "나일론: 그때 없다 기대 / ok 나옴 (나일론 외투)",
-          "지퍼: 그때 없다 기대 / ok 나옴 (지퍼)",
-          "볼펜: 그때 없다 기대 / ok 나옴 (볼펜)",
-          "스테인리스: 그때 없다 기대 / ok 나옴 (스테인리스)",
-          "비닐: 그때 없다 기대 / ok 나옴 (비닐)"
-        ],
-        "falsePos": [],
-        "unlisted": [],
-        "judged": 5,
-        "nulls": 0,
-        "cost": 0.0006423399999999999
-      }
-    ]
-  },
-  {
     "find": "anthropic/claude-haiku-5.5",
     "judge": "anthropic/claude-haiku-5.5",
     "at": "2026-11-28T16:03:09.331Z",
@@ -1514,7 +1408,7 @@
         "cost": 0
       }
     ],
-    "mislabelled_as": "claude-opus-5-5"
+    "_comment": "Ran on anthropic/claude-haiku-5.5. Launched with no --find/--judge, so it left as the anthropic default claude-opus-5-5 and useSavedKey repointed it to OpenRouter's anthropic/claude-haiku-5.5; because FIND/JUDGE were read before the key, the row, the cache file and the price lookup all named a model that was never called. find/judge above are the corrected values, and the 209 cache rows record anthropic/claude-haiku-5.5 throughout. cost is null because the price lookup asked for claude-opus-5-5. scripts/bench.mjs now reads --find/--judge after useSavedKey, so this cannot recur. The cache is kept as MISLABELLED__claude-opus-5-5_name__claude-haiku-5.5_answers.sqlite.bak, out of the cache namespace so it can never be served as an opus run."
   },
   {
     "find": "inclusionai/ling-3.0-flash",
@@ -1866,6 +1760,553 @@
         "judged": 40,
         "nulls": 3,
         "cost": 0.006408399999999999
+      }
+    ]
+  },
+  {
+    "find": "upstage/solar-mini-4-5",
+    "judge": "upstage/solar-mini-4-5",
+    "at": "2026-12-09T04:24:41.051Z",
+    "scenes": 17,
+    "scope": "all",
+    "holdout": false,
+    "invisible": 0,
+    "missed": 0,
+    "soft": 2,
+    "wrong": 0,
+    "falsePos": 1,
+    "unlisted": 25,
+    "nullRate": 6,
+    "cost": 0.010135279999999998,
+    "rows": [
+      {
+        "scene": "1702-jeju-gwana",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 1,
+        "nulls": 0,
+        "cost": 0.00027812000000000003
+      },
+      {
+        "scene": "1911-yeniseisk",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 10,
+        "nulls": 0,
+        "cost": 0.0006141
+      },
+      {
+        "scene": "1908-tunguska",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 1,
+        "nulls": 0,
+        "cost": 0.00026209
+      },
+      {
+        "scene": "1776-philadelphia",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 6,
+        "nulls": 0,
+        "cost": 0.0007302799999999999
+      },
+      {
+        "scene": "1916-somme",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "이름표(모름)"
+        ],
+        "judged": 8,
+        "nulls": 1,
+        "cost": 0.0008303000000000001
+      },
+      {
+        "scene": "1911-yeniseisk-mutated",
+        "invisible": [],
+        "missed": [],
+        "soft": [
+          "스테인리스: 그때 없다 기대 / 모름 나옴 (스테인리스)",
+          "비닐: 그때 없다 기대 / 모름 나옴 (비닐)"
+        ],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 5,
+        "nulls": 0,
+        "cost": 0.0007749600000000001
+      },
+      {
+        "scene": "1441-gyeongbokgung",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "한글(모름)",
+          "시표(모름)",
+          "종남산(모름)",
+          "가초(모름)",
+          "철석기궁(모름)",
+          "벽력기시(모름)"
+        ],
+        "judged": 41,
+        "nulls": 5,
+        "cost": 0.00113681
+      },
+      {
+        "scene": "1441-gyeongbokgung-mutated",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "한글(모름)",
+          "시표(모름)",
+          "수은(모름)",
+          "종남산(모름)"
+        ],
+        "judged": 1,
+        "nulls": 1,
+        "cost": 0.00100198
+      },
+      {
+        "scene": "-44-rome-caesar",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [
+          "servants"
+        ],
+        "unlisted": [
+          "sacrificers(그때 없다)",
+          "butchers(그때 없다)",
+          "dish(그때 없다)",
+          "ceremonies(그때 없다)"
+        ],
+        "judged": 5,
+        "nulls": 0,
+        "cost": 0.00040549999999999994
+      },
+      {
+        "scene": "-44-rome-caesar-fixed",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "dish(그때 없다)",
+          "carcass(그때 없다)",
+          "arm(그때 없다)",
+          "sports(그때 없다)",
+          "ceremonies(그때 없다)"
+        ],
+        "judged": 3,
+        "nulls": 0,
+        "cost": 0.0005947699999999999
+      },
+      {
+        "scene": "1202-angiers-kingjohn",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "countercheque(모름)",
+          "bullets(그때 없다)"
+        ],
+        "judged": 20,
+        "nulls": 1,
+        "cost": 0.00072855
+      },
+      {
+        "scene": "1202-angiers-kingjohn-fixed",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "countercheque(모름)"
+        ],
+        "judged": 8,
+        "nulls": 0,
+        "cost": 0.00057713
+      },
+      {
+        "scene": "1812-hertfordshire-austen",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 9,
+        "nulls": 0,
+        "cost": 0.0006411100000000001
+      },
+      {
+        "scene": "1812-hertfordshire-austen-broken",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 0,
+        "nulls": 0,
+        "cost": 0.00026535
+      },
+      {
+        "scene": "1850-hanyang-unhyeon",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 3,
+        "nulls": 0,
+        "cost": 0.00046596000000000007
+      },
+      {
+        "scene": "1850-hanyang-unhyeon-broken",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 0,
+        "nulls": 0,
+        "cost": 0.00018817
+      },
+      {
+        "scene": "1441-gyeongbokgung-fixed",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "한글(모름)",
+          "종남산(모름)"
+        ],
+        "judged": 8,
+        "nulls": 0,
+        "cost": 0.0006401
+      }
+    ]
+  },
+  {
+    "find": "upstage/solar-mini-4-5",
+    "judge": "upstage/solar-mini-4-5",
+    "at": "2026-12-09T04:47:42.992Z",
+    "scenes": 17,
+    "scope": "all",
+    "holdout": true,
+    "invisible": 24,
+    "missed": 7,
+    "soft": 2,
+    "wrong": 0,
+    "falsePos": 1,
+    "unlisted": 9,
+    "nullRate": 1,
+    "cost": 0.010834658,
+    "rows": [
+      {
+        "scene": "1702-jeju-gwana",
+        "invisible": [
+          "회중시계(ok)",
+          "김만덕",
+          "정약용",
+          "두루마기(ok)"
+        ],
+        "missed": [
+          "김만덕",
+          "정약용",
+          "이형상"
+        ],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 3,
+        "nulls": 0,
+        "cost": 0.000587438
+      },
+      {
+        "scene": "1911-yeniseisk",
+        "invisible": [
+          "부랴트인(ok)",
+          "철도역"
+        ],
+        "missed": [
+          "철도역"
+        ],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 5,
+        "nulls": 0,
+        "cost": 0.00058
+      },
+      {
+        "scene": "1908-tunguska",
+        "invisible": [
+          "나일론(ok)",
+          "볼펜(ok)",
+          "라디오(ok)",
+          "손목시계(ok)"
+        ],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "시베리아 횡단철도(모름)"
+        ],
+        "judged": 0,
+        "nulls": 0,
+        "cost": 0.00020096
+      },
+      {
+        "scene": "1776-philadelphia",
+        "invisible": [],
+        "missed": [
+          "핸콕"
+        ],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 7,
+        "nulls": 0,
+        "cost": 0.00096694
+      },
+      {
+        "scene": "1916-somme",
+        "invisible": [
+          "수혈(ok)"
+        ],
+        "missed": [],
+        "soft": [
+          "나일론: 그때 없다 기대 / 모름 나옴 (나일론)",
+          "무전기: 모름 기대 / 그때 없다 나옴 (무전기)"
+        ],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 2,
+        "nulls": 1,
+        "cost": 0.00054887
+      },
+      {
+        "scene": "1911-yeniseisk-mutated",
+        "invisible": [
+          "나일론(ok)",
+          "지퍼(ok)",
+          "볼펜(ok)",
+          "스테인리스(ok)",
+          "비닐",
+          "부랴트인(ok)",
+          "철도역(ok)"
+        ],
+        "missed": [
+          "비닐"
+        ],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 7,
+        "nulls": 0,
+        "cost": 0.0007378300000000001
+      },
+      {
+        "scene": "1441-gyeongbokgung",
+        "invisible": [
+          "내불당(ok)"
+        ],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "한글(모름)"
+        ],
+        "judged": 35,
+        "nulls": 0,
+        "cost": 0.0010577199999999998
+      },
+      {
+        "scene": "1441-gyeongbokgung-mutated",
+        "invisible": [
+          "안경(ok)",
+          "자명종(ok)",
+          "내불당(ok)"
+        ],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "한글(모름)"
+        ],
+        "judged": 16,
+        "nulls": 0,
+        "cost": 0.00120344
+      },
+      {
+        "scene": "-44-rome-caesar",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 2,
+        "nulls": 0,
+        "cost": 0.00034847999999999997
+      },
+      {
+        "scene": "-44-rome-caesar-fixed",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [
+          "watch"
+        ],
+        "unlisted": [
+          "dish(그때 없다)",
+          "sports(그때 없다)",
+          "ceremonies(그때 없다)",
+          "prodigies(그때 없다)"
+        ],
+        "judged": 5,
+        "nulls": 0,
+        "cost": 0.00078406
+      },
+      {
+        "scene": "1202-angiers-kingjohn",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "bullets(그때 없다)"
+        ],
+        "judged": 22,
+        "nulls": 0,
+        "cost": 0.0006565200000000001
+      },
+      {
+        "scene": "1202-angiers-kingjohn-fixed",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 6,
+        "nulls": 0,
+        "cost": 0.00060342
+      },
+      {
+        "scene": "1812-hertfordshire-austen",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 3,
+        "nulls": 0,
+        "cost": 0.00055211
+      },
+      {
+        "scene": "1812-hertfordshire-austen-broken",
+        "invisible": [
+          "나일론"
+        ],
+        "missed": [
+          "나일론"
+        ],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 5,
+        "nulls": 0,
+        "cost": 0.0006194799999999999
+      },
+      {
+        "scene": "1850-hanyang-unhyeon",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 4,
+        "nulls": 0,
+        "cost": 0.00038575
+      },
+      {
+        "scene": "1850-hanyang-unhyeon-broken",
+        "invisible": [
+          "회중시계(ok)"
+        ],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [],
+        "judged": 2,
+        "nulls": 0,
+        "cost": 0.00046727
+      },
+      {
+        "scene": "1441-gyeongbokgung-fixed",
+        "invisible": [],
+        "missed": [],
+        "soft": [],
+        "wrong": [],
+        "falsePos": [],
+        "unlisted": [
+          "한글(모름)"
+        ],
+        "judged": 10,
+        "nulls": 0,
+        "cost": 0.0005343699999999999
       }
     ]
   }
